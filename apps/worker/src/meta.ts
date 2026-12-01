@@ -375,7 +375,7 @@ export function openApiSpec(siteUrl: string): object {
  *  distrust our lastmod. Everything else carries the fixed date: bump STATIC when a
  *  page's text (not its live numbers) changes. */
 /** Every indexable page: the static pages, the /places directory and a named /c/{slug}
- *  page per district (the sitemap's list, and what IndexNow announces). */
+ *  page per district (the sitemap's list). */
 export function sitemapPaths(): string[] {
   return [
     "/",
