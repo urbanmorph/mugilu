@@ -36,7 +36,6 @@ import { renderMethodology } from "./pages/methodology";
 import { lp, type Lang } from "./i18n";
 import { robotsTxt, llmsTxt, sitemapXml, openApiSpec, mcpJson } from "./meta";
 import { geocodeList } from "./geocode";
-import { INDEXNOW_KEY, INDEXNOW_PATH, runIndexNow } from "./indexnow";
 import { loadHistory, type PastAlert } from "./warnhistory";
 import { buildSuggestions } from "./suggest";
 import { scriptResponse, SPECULATION_PATH } from "./scripts";
@@ -331,10 +330,6 @@ const app = {
         cachedResponse(JSON.stringify(openApiSpec(SITE_URL), null, 2), "application/json; charset=utf-8"),
       );
     }
-
-    // IndexNow's key file: proves to the engines that this site sent the pings (indexnow.ts).
-    if (url.pathname === INDEXNOW_PATH)
-      return new Response(INDEXNOW_KEY, { headers: { "content-type": "text/plain; charset=utf-8" } });
 
     if (url.pathname.startsWith("/assets/")) {
       const asset = assetResponse(url.pathname) ?? scriptResponse(url.pathname);
@@ -1012,14 +1007,6 @@ const app = {
         ),
       );
       ctx.waitUntil(pruneReferrers(env).catch((e) => console.error(`[referrers] prune failed: ${reason(e)}`)));
-      // IndexNow (Bing and others): paused until 21 Nov after three nights of HTTP 429, then only
-      // pages not yet announced, at most once a week (indexnow.ts).
-      ctx.waitUntil(
-        runIndexNow(env.OAQ_KV, SITE_URL, Date.now()).then(
-          (line) => console.log(line),
-          (e) => console.error(`[indexnow] failed: ${reason(e)}`),
-        ),
-      );
     }
   },
 };
