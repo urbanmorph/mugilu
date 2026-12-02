@@ -3,8 +3,9 @@
 // (?kiosk) for signage players and /display, so anyone may frame those two; any other page only
 // mugilu itself.
 // Scripts (W20): every page's script is a file under /assets/ (scripts.ts); the one inline script
-// left, the theme's (it must run before the first paint), is allowed by its hash. Report-only for
-// now: browsers report what would be blocked to /csp-report, logged, and nothing is blocked.
+// left, the theme's (it must run before the first paint), is allowed by its hash. Enforced since
+// 2 Dec 2026, after a week of report-only (25 Nov to 2 Dec) with no reports from real visitors;
+// browsers still report what they block to /csp-report, which logs it.
 // Styles are not restricted (pages carry style attributes, the embed an inline <style>).
 
 const BASE_CSP = "base-uri 'self'; object-src 'none'; form-action 'self'";
@@ -33,14 +34,12 @@ export function securityHeaders(req: Request, res: Response): Response {
   for (const [k, v] of Object.entries(FIXED)) out.headers.set(k, v);
   out.headers.set(
     "content-security-policy",
-    `frame-ancestors ${framable(new URL(req.url)) ? "*" : "'self'"}; ${BASE_CSP}`,
+    `frame-ancestors ${framable(new URL(req.url)) ? "*" : "'self'"}; ${BASE_CSP}; ${SCRIPT_CSP}`,
   );
-  out.headers.set("content-security-policy-report-only", SCRIPT_CSP);
   return out;
 }
 
-/** POST /csp-report: one log line per report (what was blocked, where), for the week of
- *  report-only before scripts are enforced. Nothing is stored. */
+/** POST /csp-report: one log line per report (what was blocked, where). Nothing is stored. */
 export async function cspReport(req: Request): Promise<Response> {
   if (req.method !== "POST") return new Response(null, { status: 405, headers: { allow: "POST" } });
   const text = (await req.text()).slice(0, 8192);

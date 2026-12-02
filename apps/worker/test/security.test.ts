@@ -6,11 +6,14 @@ import { readFileSync } from "node:fs";
 
 // Security headers on every response (W4 in supporting-docs/platform-audit-tracker-2026-11-24.md).
 // Framing: the embed is for other sites and the kiosk for signage players (and /display), so both
-// may be framed by anyone; every other page only by mugilu itself. Scripts are not restricted yet:
-// the pages' inline scripts move to files first (W20).
+// may be framed by anyone; every other page only by mugilu itself. Scripts (W20): mugilu's own
+// files, the theme's hash and the analytics beacon, enforced since 2 Dec 2026 after a week of
+// report-only with no reports from real visitors.
 
-const SAME = "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'";
-const OPEN = "frame-ancestors *; base-uri 'self'; object-src 'none'; form-action 'self'";
+const SCRIPTS =
+  "script-src 'self' 'sha256-e8/v7VpLQdgl0ohpSdOSio+EzyxfRmLGOlHGadYrAJ8=' https://static.cloudflareinsights.com; report-uri /csp-report";
+const SAME = `frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; ${SCRIPTS}`;
+const OPEN = `frame-ancestors *; base-uri 'self'; object-src 'none'; form-action 'self'; ${SCRIPTS}`;
 const at = (path: string) =>
   securityHeaders(
     new Request(`https://mugilu.live${path}`),
