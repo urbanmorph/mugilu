@@ -69,13 +69,13 @@ test("script route: an old hash gets the current file briefly; unknown names and
     assert.equal((await w.get(bad)).status, 404, bad);
 });
 
-test("CSP: scripts restricted in report-only mode, to mugilu, the theme hash and the analytics beacon", async () => {
+test("CSP: scripts enforced, to mugilu, the theme hash and the analytics beacon; blocks still reported", async () => {
   const res = await w.get("/c/delhi");
-  const ro = res.headers.get("content-security-policy-report-only") ?? "";
-  assert.match(ro, /script-src 'self' 'sha256-[^']+' https:\/\/static\.cloudflareinsights\.com/);
-  assert.ok(ro.includes(THEME_HEAD_SHA));
-  assert.match(ro, /report-uri \/csp-report/);
-  assert.doesNotMatch(res.headers.get("content-security-policy") ?? "", /script-src/, "not enforced yet");
+  const csp = res.headers.get("content-security-policy") ?? "";
+  assert.match(csp, /script-src 'self' 'sha256-[^']+' https:\/\/static\.cloudflareinsights\.com/);
+  assert.ok(csp.includes(THEME_HEAD_SHA));
+  assert.match(csp, /report-uri \/csp-report/);
+  assert.equal(res.headers.get("content-security-policy-report-only"), null, "no longer report-only");
 });
 
 test("/csp-report: a report is logged and answered 204; anything else there is refused", async () => {
