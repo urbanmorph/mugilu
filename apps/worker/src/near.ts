@@ -11,6 +11,8 @@ export const STATION_META = {
   units: {
     pollutants: { co: "mg/m3", default: "ug/m3" },
     aqi: "cpcb_0_500",
+    aqi_basis:
+      "24h = CPCB's method: 24-hour averages (8 h for CO and O3), at least 16 of 24 hours; 1h = the latest hour only, indicative. aqi_partial: fewer than three pollutants or no PM. aqi_1h: the latest hour's AQI.",
     yll_years: "years",
     distance_km: "km",
   },

@@ -19,6 +19,10 @@ const NOTE_KEY =
 const NORMAL_KEY =
   "On days when it stands out, the heat layer compares today's modelled high with the normal high for that place and time of year, from 1991-2020 ERA5 reanalysis (Copernicus) via Open-Meteo. It shows only when the two are 3 °C or more apart, and never in the high Himalaya (Ladakh, Lahaul and Spiti, Kinnaur), where the reanalysis runs several degrees too cold. It is not a heatwave declaration, which only IMD makes.";
 
+/** How the AQI is worked out (aqi24.ts, W25). */
+const AQI_KEY =
+  "CPCB's AQI averages each pollutant over 24 hours (8 for carbon monoxide and ozone). mugilu keeps every station's hourly readings and does the same once a station has 16 of the last 24 hours (6 of 8 for those two). The AQI is the worst pollutant's sub-index. CPCB asks for three pollutants, one of them PM2.5 or PM10; a sensor that measures only PM shows a partial AQI, marked so. Until a station has the hours, and for Open-Meteo's model, the AQI is from the latest hour only and says so. Beside a 24-hour AQI, the latest hour's PM2.5 is shown too.";
+
 const MAP_KEY =
   "The map of India on the home page uses the same four levels. When official warnings are in force, it opens on them: each warned area takes its level from the severity IMD or NDMA gives in the alert. Where warnings overlap, the higher level is on top. Otherwise it opens on what is worst.";
 
@@ -83,6 +87,13 @@ export function renderMethodology(lang: Lang = "en"): string {
     (whole) => P(withLinks(whole)),
   );
 
+  const aqiBody = splitInto(
+    AQI_KEY,
+    AQI_KEY,
+    lang,
+    6,
+    (s) => P(`${s[0]} ${s[1]}`) + cards([P(`${s[2]} ${s[3]}`), P(`${s[4]} ${s[5]}`)], { cols: 2 }),
+  );
   const normalBody = splitInto(
     NORMAL_KEY,
     NORMAL_KEY,
@@ -119,6 +130,7 @@ export function renderMethodology(lang: Lang = "en"): string {
       { id: "one", title: t("One read, never an average", lang), icon: "target", body: oneBody },
       { id: "who", title: t("For who you are", lang), icon: "person", body: whoBody },
       { id: "thresholds", title: t("The thresholds", lang), icon: "ruler", body: table + noteBody },
+      { id: "aqi", title: t("How the AQI is worked out", lang), icon: "air", body: aqiBody },
       { id: "normal", title: t("Today against normal", lang), icon: "heat", body: normalBody },
       { id: "map", title: t("The map", lang), icon: "warn", body: mapBody(lang) },
     ],

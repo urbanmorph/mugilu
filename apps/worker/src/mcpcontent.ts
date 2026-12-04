@@ -51,6 +51,9 @@ ${THRESHOLD_ROWS.map((r) => `- ${r.hazard}: ${r.cells.join(" / ")} (${r.basis})`
 
 Heat takes the worst of feels-like, wet-bulb and WBGT.
 
+## How the AQI is worked out
+CPCB's method: each pollutant averaged over 24 hours (8 for CO and O3), from the hourly readings mugilu keeps, once a station has 16 of the last 24 hours (6 of 8 for CO and O3); the AQI is the worst sub-index. air.aqi_basis is "24h" then. With fewer hours, and always for Open-Meteo's model, it is "1h": the latest hour only, indicative. air.aqi_partial marks fewer than three pollutants or no PM (the PM-only sensors). air.aqi_1h is the latest hour's AQI.
+
 ## Today against normal
 Where it stands out, today's modelled high is compared with the 1991-2020 ERA5 normal for that place and time of year (heat_vs_normal); pages show it only when the two are 3 °C or more apart. In the high Himalaya (the ERA5 grid around the place averaging over 3,500 m: Ladakh, Lahaul and Spiti, Kinnaur) there is no normal (heat_vs_normal is null), because ERA5 runs several degrees cold there. It is not a heatwave declaration, which only IMD makes.
 

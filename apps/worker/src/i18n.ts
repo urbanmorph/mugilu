@@ -466,6 +466,12 @@ export const TR: Record<string, Partial<Record<Exclude<Lang, "en">, string>>> = 
     hi: "Ambient रीडिंग कैसे काम करती है",
     kn: "Ambient ಓದುವಿಕೆ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
   },
+  "How the AQI is worked out": { hi: "AQI कैसे निकाला जाता है", kn: "AQI ಹೇಗೆ ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತದೆ" },
+  "CPCB's AQI averages each pollutant over 24 hours (8 for carbon monoxide and ozone). mugilu keeps every station's hourly readings and does the same once a station has 16 of the last 24 hours (6 of 8 for those two). The AQI is the worst pollutant's sub-index. CPCB asks for three pollutants, one of them PM2.5 or PM10; a sensor that measures only PM shows a partial AQI, marked so. Until a station has the hours, and for Open-Meteo's model, the AQI is from the latest hour only and says so. Beside a 24-hour AQI, the latest hour's PM2.5 is shown too.":
+    {
+      hi: "CPCB का AQI हर प्रदूषक का 24 घंटे का औसत लेता है (कार्बन मोनोऑक्साइड और ओज़ोन के लिए 8 घंटे)। mugilu हर स्टेशन की घंटेवार रीडिंग रखता है, और जब किसी स्टेशन के पास पिछले 24 में से 16 घंटे (उन दोनों के लिए 8 में से 6) हों, तो यही करता है। AQI सबसे खराब प्रदूषक का उप-सूचकांक है। CPCB तीन प्रदूषक माँगता है, जिनमें एक PM2.5 या PM10 हो; जो सेंसर केवल PM मापता है, वह आंशिक AQI दिखाता है, और यह बताया जाता है। जब तक स्टेशन के पास ये घंटे न हों, और Open-Meteo के अनुमान के लिए, AQI केवल पिछले एक घंटे का होता है, और यह बताया जाता है। 24 घंटे के AQI के साथ पिछले एक घंटे का PM2.5 भी दिखाया जाता है।",
+      kn: "CPCB ಯ AQI ಪ್ರತಿ ಮಾಲಿನ್ಯಕಾರಕದ 24 ಗಂಟೆಗಳ ಸರಾಸರಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ (ಕಾರ್ಬನ್ ಮೊನಾಕ್ಸೈಡ್ ಮತ್ತು ಓಝೋನ್‌ಗೆ 8 ಗಂಟೆಗಳು). mugilu ಪ್ರತಿ ನಿಲ್ದಾಣದ ಗಂಟೆಯ ರೀಡಿಂಗ್‌ಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ, ಮತ್ತು ನಿಲ್ದಾಣಕ್ಕೆ ಕೊನೆಯ 24 ರಲ್ಲಿ 16 ಗಂಟೆಗಳು (ಆ ಎರಡಕ್ಕೆ 8 ರಲ್ಲಿ 6) ಇದ್ದಾಗ ಅದೇ ರೀತಿ ಲೆಕ್ಕ ಹಾಕುತ್ತದೆ. AQI ಅತ್ಯಂತ ಕೆಟ್ಟ ಮಾಲಿನ್ಯಕಾರಕದ ಉಪ-ಸೂಚ್ಯಂಕ. CPCB ಮೂರು ಮಾಲಿನ್ಯಕಾರಕಗಳನ್ನು ಕೇಳುತ್ತದೆ, ಅವುಗಳಲ್ಲಿ ಒಂದು PM2.5 ಅಥವಾ PM10; PM ಮಾತ್ರ ಅಳೆಯುವ ಸೆನ್ಸರ್ ಭಾಗಶಃ AQI ತೋರಿಸುತ್ತದೆ, ಅದನ್ನು ಹಾಗೆಂದೇ ಹೇಳಲಾಗುತ್ತದೆ. ನಿಲ್ದಾಣಕ್ಕೆ ಆ ಗಂಟೆಗಳು ಬರುವವರೆಗೆ, ಮತ್ತು Open-Meteo ಅಂದಾಜಿಗೆ, AQI ಕೊನೆಯ ಒಂದು ಗಂಟೆಯದ್ದು ಮಾತ್ರ, ಅದನ್ನೂ ಹೇಳಲಾಗುತ್ತದೆ. 24 ಗಂಟೆಗಳ AQI ಜೊತೆಗೆ ಕೊನೆಯ ಒಂದು ಗಂಟೆಯ PM2.5 ಕೂಡ ತೋರಿಸಲಾಗುತ್ತದೆ.",
+    },
   "CPCB's AQI bands": { hi: "CPCB के AQI बैंड", kn: "CPCB ಯ AQI ಹಂತಗಳು" },
   "mugilu's own": { hi: "mugilu की अपनी", kn: "mugilu ನ ಸ್ವಂತ" },
   "mugilu's own; 31° is the survivability limit in recent research": {
@@ -759,10 +765,13 @@ export const TR: Record<string, Partial<Record<Exclude<Lang, "en">, string>>> = 
     kn: "{place} AQI ಈಗ {aqi} ({band}), {km} km ದೂರದ {station} ನಿಲ್ದಾಣದಿಂದ.",
   },
   "air quality station": { hi: "वायु गुणवत्ता स्टेशन", kn: "ವಾಯು ಗುಣಮಟ್ಟ ನಿಲ್ದಾಣ" },
-  "{station} ({city}) AQI {aqi} ({band}) right now, measured by {provider}.": {
-    hi: "{station} ({city}) AQI अभी {aqi} ({band}) है, {provider} द्वारा मापा गया।",
-    kn: "{station} ({city}) AQI ಈಗ {aqi} ({band}), {provider} ಅಳೆದದ್ದು.",
+  "{station} ({city}) AQI {aqi} ({band}), {basis}, measured by {provider}.": {
+    hi: "{station} ({city}) AQI {aqi} ({band}) है, {basis}, {provider} द्वारा मापा गया।",
+    kn: "{station} ({city}) AQI {aqi} ({band}), {basis}, {provider} ಅಳೆದದ್ದು.",
   },
+  "a 24-hour average": { hi: "24 घंटे का औसत", kn: "24 ಗಂಟೆಗಳ ಸರಾಸರಿ" },
+  "a 24-hour average from PM alone": { hi: "केवल PM से 24 घंटे का औसत", kn: "PM ಮಾತ್ರದಿಂದ 24 ಗಂಟೆಗಳ ಸರಾಸರಿ" },
+  "from the last hour only": { hi: "केवल पिछले एक घंटे से", kn: "ಕೊನೆಯ ಒಂದು ಗಂಟೆಯಿಂದ ಮಾತ್ರ" },
   "Measured by {provider}.": { hi: "{provider} द्वारा मापा गया।", kn: "{provider} ಅಳೆದದ್ದು." },
   "No recent reading from this station. Last reading: {time}": {
     hi: "इस स्टेशन से हाल का कोई आँकड़ा नहीं। आखिरी आँकड़ा: {time}",

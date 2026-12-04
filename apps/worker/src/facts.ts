@@ -47,7 +47,15 @@ type Base = { level: Level; source: Provenance };
 type AirBand = Exclude<Conditions["air"], null>["band"];
 
 export type Fact =
-  | (Base & { key: "air"; aqi: number; band: AirBand })
+  | (Base & {
+      key: "air";
+      aqi: number;
+      band: AirBand;
+      /** How the AQI was reached: CPCB's 24-hour averages, the same from PM alone, or the latest hour. */
+      basis: "24h" | "24h-pm" | "1h";
+      /** The latest hour's PM2.5 (µg/m³), said beside a 24-hour AQI. */
+      pm25_1h?: number;
+    })
   | (Base & {
       key: "temp";
       /** Heat or cold, whichever is raised more (heat on a tie). */
@@ -102,6 +110,8 @@ export function facts(c: Conditions, now = new Date()): Fact[] {
       key: "air",
       aqi: a.aqi,
       band: a.band,
+      basis: a.aqi_basis !== "24h" ? "1h" : a.aqi_partial ? "24h-pm" : "24h",
+      ...(a.aqi_basis === "24h" && a.pollutants.pm25 != null && { pm25_1h: Math.round(a.pollutants.pm25) }),
       level: lv(airLevelOf(a.band)),
       source: a.station
         ? {

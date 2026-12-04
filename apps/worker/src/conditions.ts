@@ -104,7 +104,19 @@ function measuredAir(s: NearStation): AirConditions {
     pollutants: s.pollutants,
     station: { id: s.id, name: s.name, city: s.city, distance_km: s.distance_km },
     source: s.provider,
+    // A snapshot from before the 24-hour method (4 Dec 2026) carries only the hourly AQI.
+    aqi_basis: s.aqi_basis ?? "1h",
+    aqi_hours: s.aqi_hours ?? 1,
+    aqi_partial: s.aqi_partial ?? false,
+    aqi_1h: s.aqi_1h ?? s.aqi,
   };
+}
+
+/** How an AQI was reached, for the Markdown. */
+function aqiBasisWords(a: AirConditions): string {
+  if (a.aqi_basis !== "24h") return "latest hour only (indicative)";
+  const method = a.aqi_partial ? "24-hour average from PM alone (partial)" : "24-hour average (CPCB method)";
+  return a.aqi_1h != null && a.aqi_1h !== a.aqi ? `${method}; last hour: AQI ${a.aqi_1h}` : method;
 }
 
 /** Air modelled by Open-Meteo when no station is near; CPCB AQI computed in-app. */
@@ -117,6 +129,10 @@ function modelledAir(m: AirPollutants): AirConditions {
     station: null,
     source: "open-meteo",
     modelled: true,
+    aqi_basis: "1h",
+    aqi_hours: 1,
+    aqi_partial: false,
+    aqi_1h: aqi,
   };
 }
 
@@ -331,7 +347,7 @@ export function renderConditionsMarkdown(c: Conditions, persona: Persona = "ever
   }
 
   if (c.air) {
-    out.push("## Air", `- AQI **${c.air.aqi ?? "n/a"}** (${c.air.band})`);
+    out.push("## Air", `- AQI **${c.air.aqi ?? "n/a"}** (${c.air.band}), ${aqiBasisWords(c.air)}`);
     const p = c.air.pollutants;
     const pp = pollutantParts(p);
     const ug = pp.filter((x) => x.unit === "µg/m³").map((x) => `${x.label} ${x.value}`);
@@ -457,6 +473,13 @@ export function serializeConditionsV1(c: Conditions, persona: Persona) {
           kind: c.air.station ? ("measured" as const) : ("modelled" as const),
           aqi: c.air.aqi,
           aqi_scale: "cpcb",
+          // Additive in v1 (4 Dec 2026): how the AQI was reached. "24h" is CPCB's method (24-hour
+          // averages, 8 for CO and O3); "1h" the latest hour only, indicative. aqi_1h is the latest
+          // hour's AQI either way; aqi_partial means fewer than three pollutants or no PM.
+          aqi_basis: c.air.aqi_basis ?? "1h",
+          aqi_hours: c.air.aqi_hours ?? 1,
+          aqi_partial: c.air.aqi_partial ?? false,
+          aqi_1h: c.air.aqi_1h ?? c.air.aqi,
           band: c.air.band,
           pollutants: c.air.pollutants,
           // Withdrawn 24 Nov 2026: AQLI is for annual averages, not an hourly reading. Kept in v1 as null.

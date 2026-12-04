@@ -28,10 +28,27 @@ type ByLang = Record<Lang, string>;
 type Variants = Record<Lang, string[]>;
 
 export const PHRASES = {
-  "air.value": {
-    en: "The air quality is {band}, AQI {aqi}.",
-    hi: "वायु गुणवत्ता {band} है, AQI {aqi}।",
-    kn: "ವಾಯು ಗುಣಮಟ್ಟ {band}, AQI {aqi}.",
+  // The AQI and how it was reached (aqi24.ts): CPCB's 24-hour averages, the same from PM alone
+  // (a sensor without three pollutants), or the latest hour only (too few hours, or the model).
+  "air.value.24h": {
+    en: "The air quality is {band}, AQI {aqi}, averaged over 24 hours.",
+    hi: "वायु गुणवत्ता {band} है, AQI {aqi}, 24 घंटे का औसत।",
+    kn: "ವಾಯು ಗುಣಮಟ್ಟ {band}, AQI {aqi}, 24 ಗಂಟೆಗಳ ಸರಾಸರಿ.",
+  },
+  "air.value.24h-pm": {
+    en: "The air quality is {band}, AQI {aqi}, a 24-hour average from PM alone.",
+    hi: "वायु गुणवत्ता {band} है, AQI {aqi}, केवल PM से 24 घंटे का औसत।",
+    kn: "ವಾಯು ಗುಣಮಟ್ಟ {band}, AQI {aqi}, PM ಮಾತ್ರದಿಂದ 24 ಗಂಟೆಗಳ ಸರಾಸರಿ.",
+  },
+  "air.value.1h": {
+    en: "The air quality is {band}, AQI {aqi}, from the last hour only.",
+    hi: "वायु गुणवत्ता {band} है, AQI {aqi}, केवल पिछले एक घंटे से।",
+    kn: "ವಾಯು ಗುಣಮಟ್ಟ {band}, AQI {aqi}, ಕೊನೆಯ ಒಂದು ಗಂಟೆಯಿಂದ ಮಾತ್ರ.",
+  },
+  "air.now": {
+    en: "In the last hour, PM2.5 was {pm} µg/m³.",
+    hi: "पिछले एक घंटे में PM2.5 {pm} µg/m³ था।",
+    kn: "ಕೊನೆಯ ಒಂದು ಗಂಟೆಯಲ್ಲಿ PM2.5 {pm} µg/m³ ಇತ್ತು.",
   },
   "air.measured": {
     en: "The {network} station {station}, {km} km away, measured it at {at}.",
@@ -440,10 +457,12 @@ const fallbackNote = (s: Provenance, lang: Lang) =>
 export function factText(f: Fact, lang: Lang): string {
   switch (f.key) {
     case "air": {
-      const value = say("air.value", lang, { band: BAND_PRED[f.band][lang], aqi: f.aqi });
+      const value = say(`air.value.${f.basis}`, lang, { band: BAND_PRED[f.band][lang], aqi: f.aqi });
       const s = f.source;
-      if (s.kind === "measured")
-        return `${value} ${say("air.measured", lang, { network: NETWORK[s.network] ?? s.network, station: s.station, km: km(s.km), at: istClock(s.at) })}`;
+      if (s.kind === "measured") {
+        const now = f.pm25_1h != null ? ` ${say("air.now", lang, { pm: f.pm25_1h })}` : "";
+        return `${value} ${say("air.measured", lang, { network: NETWORK[s.network] ?? s.network, station: s.station, km: km(s.km), at: istClock(s.at) })}${now}`;
+      }
       if (s.kind === "modelled" && s.reason === "station_apart")
         return `${value} ${say(s.height_m < 0 ? "air.apart.lower" : "air.apart.higher", lang, { station: s.station, km: km(s.km), dz: Math.abs(s.height_m).toLocaleString("en-IN"), aqi: s.aqi ?? "n/a" })}`;
       if (s.kind === "modelled") return `${value} ${say("air.modelled", lang, { radius: s.radius_km ?? "" })}`;

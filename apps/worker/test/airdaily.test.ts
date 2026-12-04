@@ -150,3 +150,11 @@ test("/air-daily/collect is an admin route: 401 without the key", async () => {
     401,
   );
 });
+
+test("summarizeDay: each hour's own AQI, also once snapshots carry the 24-hour AQI (from 4 Dec 2026)", () => {
+  // A snapshot from the 24-hour method: aqi is the 24-hour average, aqi_1h the hour's own.
+  const a = st({ id: "a", aqi: 150, aqi_basis: "24h", aqi_1h: 320, ts: "2026-12-05T09:00:00+05:30" });
+  const d = summarizeDay("2026-12-05", [snap("2026-12-05T03:35:00Z", [a])]);
+  assert.equal(d.stations.a.aqi_max, 320, "the day's record keeps the worst hour, as before");
+  assert.equal(d.cities.delhi.aqi_max, 320);
+});

@@ -96,10 +96,19 @@ export function renderStationPage(
     aqi: String(s.aqi),
     band: bandWord,
     provider,
+    // How the AQI was reached (aqi24.ts); a snapshot from before 4 Dec 2026 is the latest hour.
+    basis: t(
+      s.aqi_basis !== "24h"
+        ? "from the last hour only"
+        : s.aqi_partial
+          ? "a 24-hour average from PM alone"
+          : "a 24-hour average",
+      lang,
+    ),
   };
   const title = live ? `${t("{place} AQI today: {aqi} {band}", lang, slots)} · ${tail}` : `${s.name} · ${tail}`;
   const desc = live
-    ? t("{station} ({city}) AQI {aqi} ({band}) right now, measured by {provider}.", lang, slots)
+    ? t("{station} ({city}) AQI {aqi} ({band}), {basis}, measured by {provider}.", lang, slots)
     : `${s.name}${where ? ` (${where})` : ""}: ${t("air quality station", lang)}, ${provider}.`;
   const when = s.ts ? relTime(s.ts) : "n/a";
 
@@ -112,7 +121,13 @@ export function renderStationPage(
           fill: live ? `b-${s.band}` : "nolevel",
           shape: live ? BAND_SHAPE[s.band] : undefined,
           word: `<p class="big"><span class="t-plate">${s.aqi}</span><span class="t-value">AQI · ${esc(bandWord)}</span></p>`,
-          say: live && lead ? esc(t("Prominent pollutant: {pollutant}", lang, { pollutant: lead.label })) : undefined,
+          say: live
+            ? esc(
+                [lead && t("Prominent pollutant: {pollutant}", lang, { pollutant: lead.label }), slots.basis]
+                  .filter(Boolean)
+                  .join(" · "),
+              )
+            : undefined,
           label: aqiText,
           inline: true,
         })

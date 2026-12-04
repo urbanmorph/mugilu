@@ -28,7 +28,7 @@ test("renderStationPage: titled the way people search, with the number, band, ci
   assert.match(html, /<title>Anand Vihar AQI today: 412 Severe · Delhi · air quality station · mugilu<\/title>/);
   assert.match(
     html,
-    /<meta name="description" content="Anand Vihar \(Delhi\) AQI 412 \(Severe\) right now, measured by Central Pollution Control Board/,
+    /<meta name="description" content="Anand Vihar \(Delhi\) AQI 412 \(Severe\), from the last hour only, measured by Central Pollution Control Board/,
   );
   assert.match(html, /<link rel="canonical" href="https:\/\/mugilu\.live\/s\/cpcb\/1558"/);
   assert.match(html, /<h1[^>]*>Anand Vihar<\/h1>/);
