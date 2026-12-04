@@ -466,10 +466,26 @@ export const TR: Record<string, Partial<Record<Exclude<Lang, "en">, string>>> = 
     hi: "Ambient रीडिंग कैसे काम करती है",
     kn: "Ambient ಓದುವಿಕೆ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
   },
-  "mugilu names the single worst thing the sky is doing to you right now, weighted for who you are. It's a glass box: the thresholds below are public and come from CPCB, IMD, WHO and the Australian BoM. Informational only, never medical or safety advice.":
+  "CPCB's AQI bands": { hi: "CPCB के AQI बैंड", kn: "CPCB ಯ AQI ಹಂತಗಳು" },
+  "mugilu's own": { hi: "mugilu की अपनी", kn: "mugilu ನ ಸ್ವಂತ" },
+  "mugilu's own; 31° is the survivability limit in recent research": {
+    hi: "mugilu की अपनी; हाल के शोध में 31° जीवित रह पाने की सीमा है",
+    kn: "mugilu ನ ಸ್ವಂತ; ಇತ್ತೀಚಿನ ಸಂಶೋಧನೆಯಲ್ಲಿ 31° ಬದುಕುಳಿಯುವ ಮಿತಿ",
+  },
+  "mugilu's own, from IMD's 10° cold-wave mark for the plains": {
+    hi: "mugilu की अपनी, मैदानी इलाकों के लिए IMD की 10° शीत लहर सीमा से",
+    kn: "mugilu ನ ಸ್ವಂತ, ಬಯಲು ಪ್ರದೇಶಗಳಿಗೆ IMD ಯ 10° ಶೀತ ಅಲೆ ಮಿತಿಯಿಂದ",
+  },
+  "IMD: a squall (about 40) and a cyclonic storm (62 to 88)": {
+    hi: "IMD: झंझावात (लगभग 40) और चक्रवाती तूफ़ान (62 से 88)",
+    kn: "IMD: ಬಿರುಗಾಳಿ (ಸುಮಾರು 40) ಮತ್ತು ಚಂಡಮಾರುತ (62 ರಿಂದ 88)",
+  },
+  "IMD's fog categories": { hi: "IMD की कोहरे की श्रेणियाँ", kn: "IMD ಯ ಮಂಜಿನ ವರ್ಗಗಳು" },
+  "WHO's UV index categories": { hi: "WHO की UV सूचकांक श्रेणियाँ", kn: "WHO ನ UV ಸೂಚ್ಯಂಕ ವರ್ಗಗಳು" },
+  "mugilu names the single worst thing the sky is doing to you right now, weighted for who you are. It's a glass box: every threshold below is public, and each row says where its edges come from. Informational only, never medical or safety advice.":
     {
-      hi: "mugilu अभी आकाश आपके साथ जो सबसे बुरा कर रहा है, उसे नाम देता है, आप कौन हैं उसके अनुसार। यह एक पारदर्शी व्यवस्था है: नीचे दी गई सीमाएँ सार्वजनिक हैं और CPCB, IMD, WHO और Australian BoM से आती हैं। केवल जानकारी के लिए, कभी भी चिकित्सा या सुरक्षा सलाह नहीं।",
-      kn: "ಆಕಾಶವು ಈಗ ನಿಮಗೆ ಮಾಡುತ್ತಿರುವ ಅತ್ಯಂತ ಕೆಟ್ಟ ಒಂದೇ ವಿಷಯವನ್ನು mugilu ಹೆಸರಿಸುತ್ತದೆ, ನೀವು ಯಾರು ಎಂಬುದರ ಆಧಾರದ ಮೇಲೆ. ಇದು ಒಂದು ಪಾರದರ್ಶಕ ವ್ಯವಸ್ಥೆ: ಕೆಳಗಿನ ಮಿತಿಗಳು ಸಾರ್ವಜನಿಕವಾಗಿವೆ ಮತ್ತು CPCB, IMD, WHO ಮತ್ತು Australian BoMನಿಂದ ಬಂದಿವೆ. ಕೇವಲ ಮಾಹಿತಿಗಾಗಿ ಮಾತ್ರ, ಎಂದಿಗೂ ವೈದ್ಯಕೀಯ ಅಥವಾ ಸುರಕ್ಷತಾ ಸಲಹೆಯಲ್ಲ.",
+      hi: "mugilu अभी आकाश आपके साथ जो सबसे बुरा कर रहा है, उसे नाम देता है, आप कौन हैं उसके अनुसार। यह एक पारदर्शी व्यवस्था है: नीचे दी गई हर सीमा सार्वजनिक है, और हर पंक्ति बताती है कि उसकी सीमाएँ कहाँ से आती हैं। केवल जानकारी के लिए, कभी भी चिकित्सा या सुरक्षा सलाह नहीं।",
+      kn: "ಆಕಾಶವು ಈಗ ನಿಮಗೆ ಮಾಡುತ್ತಿರುವ ಅತ್ಯಂತ ಕೆಟ್ಟ ಒಂದೇ ವಿಷಯವನ್ನು mugilu ಹೆಸರಿಸುತ್ತದೆ, ನೀವು ಯಾರು ಎಂಬುದರ ಆಧಾರದ ಮೇಲೆ. ಇದು ಒಂದು ಪಾರದರ್ಶಕ ವ್ಯವಸ್ಥೆ: ಕೆಳಗಿನ ಪ್ರತಿ ಮಿತಿಯೂ ಸಾರ್ವಜನಿಕ, ಮತ್ತು ಪ್ರತಿ ಸಾಲು ಅದರ ಮಿತಿಗಳು ಎಲ್ಲಿಂದ ಬಂದಿವೆ ಎಂದು ಹೇಳುತ್ತದೆ. ಕೇವಲ ಮಾಹಿತಿಗಾಗಿ ಮಾತ್ರ, ಎಂದಿಗೂ ವೈದ್ಯಕೀಯ ಅಥವಾ ಸುರಕ್ಷತಾ ಸಲಹೆಯಲ್ಲ.",
     },
   "One read, never an average": {
     hi: "एक ही रीडिंग, कभी औसत नहीं",
@@ -536,10 +552,10 @@ export const TR: Record<string, Partial<Record<Exclude<Lang, "en">, string>>> = 
     hi: "धूल (µg/m³)",
     kn: "ಧೂಳು (µg/m³)",
   },
-  "Heat takes the worst of feels-like, wet-bulb and WBGT, and the persona toggle bumps a sensitive hazard up one level. Bands come from CPCB (air), IMD and the Australian BoM (heat / cold / wind) and WHO (UV); the air is the nearest station within 50 km, unless it stands over 500 m above or below the place (then Open-Meteo's model, with the station named); fires seen by satellite are shown for context and never scored, because the air reading carries any smoke that reaches you. The full logic is the open {score}, and every layer's source and licence is on {terms}.":
+  "Heat takes the worst of feels-like, wet-bulb and WBGT, and the persona toggle bumps a sensitive hazard up one level. The air is the nearest station within 50 km, unless it stands over 500 m above or below the place (then Open-Meteo's model, with the station named); fires seen by satellite are shown for context and never scored, because the air reading carries any smoke that reaches you. The full logic is the open {score}, and every layer's source and licence is on {terms}.":
     {
-      hi: "गर्मी, महसूस-तापमान, वेट-बल्ब और WBGT में से सबसे बुरा लेती है, और प्रोफ़ाइल टॉगल एक संवेदनशील खतरे को एक स्तर ऊपर कर देता है। ये सीमाएँ CPCB (वायु), IMD और Australian BoM (गर्मी / ठंड / हवा) और WHO (UV) से आती हैं; हवा 50 km के भीतर का सबसे पास का स्टेशन है, जब तक वह जगह से 500 m से ज़्यादा ऊपर या नीचे न हो (तब Open-Meteo का अनुमान, स्टेशन के नाम के साथ); उपग्रह से दिखी आग केवल संदर्भ के लिए दिखाई जाती है और कभी अंक नहीं पाती, क्योंकि आप तक पहुँचने वाला धुआँ वायु रीडिंग में दिखता है। पूरा तर्क खुला {score} है, और हर परत का स्रोत और लाइसेंस {terms} पृष्ठ पर है।",
-      kn: "ಬಿಸಿಲು ಎಂಬುದು ಅನಿಸುವ ತಾಪಮಾನ, ವೆಟ್ ಬಲ್ಬ್ ಮತ್ತು WBGT ಇವುಗಳಲ್ಲಿ ಅತ್ಯಂತ ಕೆಟ್ಟದ್ದನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ, ಮತ್ತು ಪರ್ಸೋನಾ ಟಾಗಲ್ ಆ ಗುಂಪಿಗೆ ಹೆಚ್ಚು ತಟ್ಟುವ ಅಪಾಯವನ್ನು ಒಂದು ಹಂತ ಮೇಲಕ್ಕೆ ಏರಿಸುತ್ತದೆ. ಈ ಮಟ್ಟಗಳು CPCB (ವಾಯು ಗುಣಮಟ್ಟ), IMD ಮತ್ತು Australian BoM (ಬಿಸಿಲು / ಚಳಿ / ಗಾಳಿ) ಮತ್ತು WHO (UV) ಇವುಗಳಿಂದ ಬರುತ್ತವೆ; ವಾಯು ಗುಣಮಟ್ಟ 50 km ಒಳಗಿನ ಹತ್ತಿರದ ನಿಲ್ದಾಣದ್ದು, ಆ ನಿಲ್ದಾಣ ಸ್ಥಳಕ್ಕಿಂತ 500 m ಗಿಂತ ಹೆಚ್ಚು ಮೇಲೆ ಅಥವಾ ಕೆಳಗೆ ಇದ್ದರೆ ಮಾತ್ರ Open-Meteo ಅಂದಾಜು (ನಿಲ್ದಾಣದ ಹೆಸರಿನೊಂದಿಗೆ); ಉಪಗ್ರಹ ಕಂಡ ಬೆಂಕಿಯನ್ನು ಸಂದರ್ಭಕ್ಕಾಗಿ ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ, ಎಂದಿಗೂ ಅಂಕ ನೀಡಲಾಗುವುದಿಲ್ಲ, ಏಕೆಂದರೆ ನಿಮ್ಮನ್ನು ತಲುಪುವ ಹೊಗೆ ವಾಯು ಗುಣಮಟ್ಟದ ರೀಡಿಂಗ್‌ನಲ್ಲಿ ಕಾಣುತ್ತದೆ. ಸಂಪೂರ್ಣ ತರ್ಕವು ಮುಕ್ತ {score} ಆಗಿದೆ, ಮತ್ತು ಪ್ರತಿ ಪದರದ ಮೂಲ ಮತ್ತು ಪರವಾನಗಿ {terms} ಪುಟದಲ್ಲಿದೆ.",
+      hi: "गर्मी, महसूस-तापमान, वेट-बल्ब और WBGT में से सबसे बुरा लेती है, और प्रोफ़ाइल टॉगल एक संवेदनशील खतरे को एक स्तर ऊपर कर देता है। हवा 50 km के भीतर का सबसे पास का स्टेशन है, जब तक वह जगह से 500 m से ज़्यादा ऊपर या नीचे न हो (तब Open-Meteo का अनुमान, स्टेशन के नाम के साथ); उपग्रह से दिखी आग केवल संदर्भ के लिए दिखाई जाती है और कभी अंक नहीं पाती, क्योंकि आप तक पहुँचने वाला धुआँ वायु रीडिंग में दिखता है। पूरा तर्क खुला {score} है, और हर परत का स्रोत और लाइसेंस {terms} पृष्ठ पर है।",
+      kn: "ಬಿಸಿಲು ಎಂಬುದು ಅನಿಸುವ ತಾಪಮಾನ, ವೆಟ್ ಬಲ್ಬ್ ಮತ್ತು WBGT ಇವುಗಳಲ್ಲಿ ಅತ್ಯಂತ ಕೆಟ್ಟದ್ದನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ, ಮತ್ತು ಪರ್ಸೋನಾ ಟಾಗಲ್ ಆ ಗುಂಪಿಗೆ ಹೆಚ್ಚು ತಟ್ಟುವ ಅಪಾಯವನ್ನು ಒಂದು ಹಂತ ಮೇಲಕ್ಕೆ ಏರಿಸುತ್ತದೆ. ವಾಯು ಗುಣಮಟ್ಟ 50 km ಒಳಗಿನ ಹತ್ತಿರದ ನಿಲ್ದಾಣದ್ದು, ಆ ನಿಲ್ದಾಣ ಸ್ಥಳಕ್ಕಿಂತ 500 m ಗಿಂತ ಹೆಚ್ಚು ಮೇಲೆ ಅಥವಾ ಕೆಳಗೆ ಇದ್ದರೆ ಮಾತ್ರ Open-Meteo ಅಂದಾಜು (ನಿಲ್ದಾಣದ ಹೆಸರಿನೊಂದಿಗೆ); ಉಪಗ್ರಹ ಕಂಡ ಬೆಂಕಿಯನ್ನು ಸಂದರ್ಭಕ್ಕಾಗಿ ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ, ಎಂದಿಗೂ ಅಂಕ ನೀಡಲಾಗುವುದಿಲ್ಲ, ಏಕೆಂದರೆ ನಿಮ್ಮನ್ನು ತಲುಪುವ ಹೊಗೆ ವಾಯು ಗುಣಮಟ್ಟದ ರೀಡಿಂಗ್‌ನಲ್ಲಿ ಕಾಣುತ್ತದೆ. ಸಂಪೂರ್ಣ ತರ್ಕವು ಮುಕ್ತ {score} ಆಗಿದೆ, ಮತ್ತು ಪ್ರತಿ ಪದರದ ಮೂಲ ಮತ್ತು ಪರವಾನಗಿ {terms} ಪುಟದಲ್ಲಿದೆ.",
     },
   "terms & attribution": {
     hi: "शर्तें और श्रेय",

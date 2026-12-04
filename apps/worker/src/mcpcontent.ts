@@ -47,7 +47,7 @@ Each hazard is scored 0-3 (low / moderate / high / severe). The worst one become
 Pick a vulnerability (asthma, elderly, child, outdoor, heart) and the hazards that group feels more keenly are bumped up one level (an asthmatic sees moderate air as "high"). The read then says how that group should take it ("The air is moderate. For asthma & lungs, treat it as high."), and ambient.persona_layers marks that group's readings. A second "also watch" line surfaces a secondary trigger.
 
 ## The thresholds (caution / high / severe)
-${THRESHOLD_ROWS.map((r) => `- ${r.hazard}: ${r.cells.join(" / ")}`).join("\n")}
+${THRESHOLD_ROWS.map((r) => `- ${r.hazard}: ${r.cells.join(" / ")} (${r.basis})`).join("\n")}
 
 Heat takes the worst of feels-like, wet-bulb and WBGT.
 
