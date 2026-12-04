@@ -87,10 +87,11 @@ test("text pages: every split paragraph fills its boxes in every language (no fa
   for (const lang of ["en", "hi", "kn"] as const) {
     // About: "That is mugilu.", the people line, the sources opener, the commons line.
     assert.equal(count(renderAbout(lang), /<p class="pull">/g), 4, `about ${lang}`);
-    // How it works: the never-average line and the persona line; the note and normal in cards.
+    // How it works: the never-average line and the persona line; the note, the AQI method and the
+    // normal in cards.
     const m = renderMethodology(lang);
     assert.equal(count(m, /<p class="pull">/g), 2, `methodology ${lang}`);
-    assert.equal(count(m, /<div class="card( quiet)?">/g), 2 + 3 + 3 + 2, `methodology cards ${lang}`);
+    assert.equal(count(m, /<div class="card( quiet)?">/g), 2 + 3 + 3 + 2 + 2, `methodology cards ${lang}`);
     assert.match(m, /<p class="t-meta lead2">/, `methodology lead2 ${lang}`);
     // Terms: the warranty in three parts, privacy in eight labelled rows (five, then retention,
     // any age and your choices).

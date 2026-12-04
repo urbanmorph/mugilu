@@ -51,8 +51,19 @@ export interface NormalizedStation {
     o3?: number;
     nh3?: number;
   };
+  /** CPCB's 24-hour AQI where the station's hours allow, else the 1-hour AQI (aqi24.ts). */
   aqi: number | null;
   band: "good" | "satisfactory" | "moderate" | "poor" | "vpoor" | "severe" | "unknown";
+  /** How `aqi` was reached: "24h" (CPCB's averages) or "1h" (the latest reading, indicative). */
+  aqi_basis?: "24h" | "1h";
+  /** Hours of readings behind `aqi` (1 for a 1-hour AQI). */
+  aqi_hours?: number;
+  /** Fewer than three pollutants, or none of PM2.5 and PM10: short of a valid CPCB index. */
+  aqi_partial?: boolean;
+  /** The pollutants `aqi` is the worst of. */
+  pollutant_count?: number;
+  /** The AQI of the latest 1-hour reading alone. */
+  aqi_1h?: number | null;
   ts: string | null;
   /** Ground height (m), from Open-Meteo's elevation model (elevation.ts); absent until looked up. */
   elev_m?: number;
@@ -94,6 +105,15 @@ export interface AirConditions {
    *  the model was used instead): named apart, with its reading. height_m is the station's
    *  height minus the place's. */
   station_apart?: { name: string; city: string; distance_km: number; height_m: number; aqi: number | null };
+  /** How `aqi` was reached (aqi24.ts): CPCB's 24-hour averages, or the latest hour only (the
+   *  model's value is always hourly). */
+  aqi_basis?: "24h" | "1h";
+  /** Hours of readings behind `aqi`. */
+  aqi_hours?: number;
+  /** Short of a valid CPCB index (fewer than three pollutants, or no PM). */
+  aqi_partial?: boolean;
+  /** The AQI of the latest hour alone. */
+  aqi_1h?: number | null;
 }
 
 /** A modelled layer the live call failed to give, filled by a stand-in: this exact point's

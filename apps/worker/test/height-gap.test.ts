@@ -69,7 +69,7 @@ test("the air sentence names the station apart, in en, hi and kn", async () => {
   const air = facts(c).find((f) => f.key === "air")!;
   assert.equal(
     factText(air, "en"),
-    "The air quality is satisfactory, AQI 60. Open-Meteo models this value. The nearest air station, HIMUDA Complex Phase-1, Baddi, is 40 km away and 1,780 m lower, in different air; it reads AQI 245.",
+    "The air quality is satisfactory, AQI 60, from the last hour only. Open-Meteo models this value. The nearest air station, HIMUDA Complex Phase-1, Baddi, is 40 km away and 1,780 m lower, in different air; it reads AQI 245.",
   );
   assert.match(factText(air, "hi"), /HIMUDA Complex Phase-1, Baddi.*40 km.*1,780 m नीचे.*AQI 245/);
   assert.match(factText(air, "kn"), /HIMUDA Complex Phase-1, Baddi.*40 km.*1,780 m ಕೆಳಗೆ.*AQI 245/);

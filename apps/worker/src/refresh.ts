@@ -2,6 +2,7 @@ import type { Env } from "./index";
 import { getSignature, signUrl } from "./handshake";
 import { PROVIDERS, type NormalizedStation, type ProviderId, type Snapshot, type UpstreamStation } from "./types";
 import { computeAqi, aqiBand } from "./aqi";
+import { rollAir } from "./aqi24";
 import { freshStations, LATEST_KEY, loadRawSnapshot, putJson } from "./snapshot";
 import { withElevations } from "./elevation";
 import { bump } from "./metrics";
@@ -234,9 +235,14 @@ export async function refreshLatest(env: Env): Promise<Snapshot> {
   // here too, so the stored snapshot, the archive and /data are clean; the
   // read-time filter in loadSnapshot covers a refresh that stalls.
   // Each station's ground height (looked up once, kept): whether it is in different air by height.
-  const all = await withElevations(
+  // Then each station's AQI by CPCB's method from its last 24 hours, where it has them (aqi24.ts).
+  const all = await rollAir(
     env,
-    freshStations(carryForward(fresh, failed, failed.length ? await loadRawSnapshot(env) : null)),
+    await withElevations(
+      env,
+      freshStations(carryForward(fresh, failed, failed.length ? await loadRawSnapshot(env) : null)),
+    ),
+    Date.now(),
   );
   // Health: what this run fetched fresh, against the baseline (snapshotHealth).
   const healthy = await snapshotHealth(env, freshStations(fresh).length);

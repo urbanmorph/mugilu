@@ -466,10 +466,32 @@ export const TR: Record<string, Partial<Record<Exclude<Lang, "en">, string>>> = 
     hi: "Ambient रीडिंग कैसे काम करती है",
     kn: "Ambient ಓದುವಿಕೆ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
   },
-  "mugilu names the single worst thing the sky is doing to you right now, weighted for who you are. It's a glass box: the thresholds below are public and come from CPCB, IMD, WHO and the Australian BoM. Informational only, never medical or safety advice.":
+  "How the AQI is worked out": { hi: "AQI कैसे निकाला जाता है", kn: "AQI ಹೇಗೆ ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತದೆ" },
+  "CPCB's AQI averages each pollutant over 24 hours (8 for carbon monoxide and ozone). mugilu keeps every station's hourly readings and does the same once a station has 16 of the last 24 hours (6 of 8 for those two). The AQI is the worst pollutant's sub-index. CPCB asks for three pollutants, one of them PM2.5 or PM10; a sensor that measures only PM shows a partial AQI, marked so. Until a station has the hours, and for Open-Meteo's model, the AQI is from the latest hour only and says so. Beside a 24-hour AQI, the latest hour's PM2.5 is shown too.":
     {
-      hi: "mugilu अभी आकाश आपके साथ जो सबसे बुरा कर रहा है, उसे नाम देता है, आप कौन हैं उसके अनुसार। यह एक पारदर्शी व्यवस्था है: नीचे दी गई सीमाएँ सार्वजनिक हैं और CPCB, IMD, WHO और Australian BoM से आती हैं। केवल जानकारी के लिए, कभी भी चिकित्सा या सुरक्षा सलाह नहीं।",
-      kn: "ಆಕಾಶವು ಈಗ ನಿಮಗೆ ಮಾಡುತ್ತಿರುವ ಅತ್ಯಂತ ಕೆಟ್ಟ ಒಂದೇ ವಿಷಯವನ್ನು mugilu ಹೆಸರಿಸುತ್ತದೆ, ನೀವು ಯಾರು ಎಂಬುದರ ಆಧಾರದ ಮೇಲೆ. ಇದು ಒಂದು ಪಾರದರ್ಶಕ ವ್ಯವಸ್ಥೆ: ಕೆಳಗಿನ ಮಿತಿಗಳು ಸಾರ್ವಜನಿಕವಾಗಿವೆ ಮತ್ತು CPCB, IMD, WHO ಮತ್ತು Australian BoMನಿಂದ ಬಂದಿವೆ. ಕೇವಲ ಮಾಹಿತಿಗಾಗಿ ಮಾತ್ರ, ಎಂದಿಗೂ ವೈದ್ಯಕೀಯ ಅಥವಾ ಸುರಕ್ಷತಾ ಸಲಹೆಯಲ್ಲ.",
+      hi: "CPCB का AQI हर प्रदूषक का 24 घंटे का औसत लेता है (कार्बन मोनोऑक्साइड और ओज़ोन के लिए 8 घंटे)। mugilu हर स्टेशन की घंटेवार रीडिंग रखता है, और जब किसी स्टेशन के पास पिछले 24 में से 16 घंटे (उन दोनों के लिए 8 में से 6) हों, तो यही करता है। AQI सबसे खराब प्रदूषक का उप-सूचकांक है। CPCB तीन प्रदूषक माँगता है, जिनमें एक PM2.5 या PM10 हो; जो सेंसर केवल PM मापता है, वह आंशिक AQI दिखाता है, और यह बताया जाता है। जब तक स्टेशन के पास ये घंटे न हों, और Open-Meteo के अनुमान के लिए, AQI केवल पिछले एक घंटे का होता है, और यह बताया जाता है। 24 घंटे के AQI के साथ पिछले एक घंटे का PM2.5 भी दिखाया जाता है।",
+      kn: "CPCB ಯ AQI ಪ್ರತಿ ಮಾಲಿನ್ಯಕಾರಕದ 24 ಗಂಟೆಗಳ ಸರಾಸರಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ (ಕಾರ್ಬನ್ ಮೊನಾಕ್ಸೈಡ್ ಮತ್ತು ಓಝೋನ್‌ಗೆ 8 ಗಂಟೆಗಳು). mugilu ಪ್ರತಿ ನಿಲ್ದಾಣದ ಗಂಟೆಯ ರೀಡಿಂಗ್‌ಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ, ಮತ್ತು ನಿಲ್ದಾಣಕ್ಕೆ ಕೊನೆಯ 24 ರಲ್ಲಿ 16 ಗಂಟೆಗಳು (ಆ ಎರಡಕ್ಕೆ 8 ರಲ್ಲಿ 6) ಇದ್ದಾಗ ಅದೇ ರೀತಿ ಲೆಕ್ಕ ಹಾಕುತ್ತದೆ. AQI ಅತ್ಯಂತ ಕೆಟ್ಟ ಮಾಲಿನ್ಯಕಾರಕದ ಉಪ-ಸೂಚ್ಯಂಕ. CPCB ಮೂರು ಮಾಲಿನ್ಯಕಾರಕಗಳನ್ನು ಕೇಳುತ್ತದೆ, ಅವುಗಳಲ್ಲಿ ಒಂದು PM2.5 ಅಥವಾ PM10; PM ಮಾತ್ರ ಅಳೆಯುವ ಸೆನ್ಸರ್ ಭಾಗಶಃ AQI ತೋರಿಸುತ್ತದೆ, ಅದನ್ನು ಹಾಗೆಂದೇ ಹೇಳಲಾಗುತ್ತದೆ. ನಿಲ್ದಾಣಕ್ಕೆ ಆ ಗಂಟೆಗಳು ಬರುವವರೆಗೆ, ಮತ್ತು Open-Meteo ಅಂದಾಜಿಗೆ, AQI ಕೊನೆಯ ಒಂದು ಗಂಟೆಯದ್ದು ಮಾತ್ರ, ಅದನ್ನೂ ಹೇಳಲಾಗುತ್ತದೆ. 24 ಗಂಟೆಗಳ AQI ಜೊತೆಗೆ ಕೊನೆಯ ಒಂದು ಗಂಟೆಯ PM2.5 ಕೂಡ ತೋರಿಸಲಾಗುತ್ತದೆ.",
+    },
+  "CPCB's AQI bands": { hi: "CPCB के AQI बैंड", kn: "CPCB ಯ AQI ಹಂತಗಳು" },
+  "mugilu's own": { hi: "mugilu की अपनी", kn: "mugilu ನ ಸ್ವಂತ" },
+  "mugilu's own; 31° is the survivability limit in recent research": {
+    hi: "mugilu की अपनी; हाल के शोध में 31° जीवित रह पाने की सीमा है",
+    kn: "mugilu ನ ಸ್ವಂತ; ಇತ್ತೀಚಿನ ಸಂಶೋಧನೆಯಲ್ಲಿ 31° ಬದುಕುಳಿಯುವ ಮಿತಿ",
+  },
+  "mugilu's own, from IMD's 10° cold-wave mark for the plains": {
+    hi: "mugilu की अपनी, मैदानी इलाकों के लिए IMD की 10° शीत लहर सीमा से",
+    kn: "mugilu ನ ಸ್ವಂತ, ಬಯಲು ಪ್ರದೇಶಗಳಿಗೆ IMD ಯ 10° ಶೀತ ಅಲೆ ಮಿತಿಯಿಂದ",
+  },
+  "IMD: a squall (about 40) and a cyclonic storm (62 to 88)": {
+    hi: "IMD: झंझावात (लगभग 40) और चक्रवाती तूफ़ान (62 से 88)",
+    kn: "IMD: ಬಿರುಗಾಳಿ (ಸುಮಾರು 40) ಮತ್ತು ಚಂಡಮಾರುತ (62 ರಿಂದ 88)",
+  },
+  "IMD's fog categories": { hi: "IMD की कोहरे की श्रेणियाँ", kn: "IMD ಯ ಮಂಜಿನ ವರ್ಗಗಳು" },
+  "WHO's UV index categories": { hi: "WHO की UV सूचकांक श्रेणियाँ", kn: "WHO ನ UV ಸೂಚ್ಯಂಕ ವರ್ಗಗಳು" },
+  "mugilu names the single worst thing the sky is doing to you right now, weighted for who you are. It's a glass box: every threshold below is public, and each row says where its edges come from. Informational only, never medical or safety advice.":
+    {
+      hi: "mugilu अभी आकाश आपके साथ जो सबसे बुरा कर रहा है, उसे नाम देता है, आप कौन हैं उसके अनुसार। यह एक पारदर्शी व्यवस्था है: नीचे दी गई हर सीमा सार्वजनिक है, और हर पंक्ति बताती है कि उसकी सीमाएँ कहाँ से आती हैं। केवल जानकारी के लिए, कभी भी चिकित्सा या सुरक्षा सलाह नहीं।",
+      kn: "ಆಕಾಶವು ಈಗ ನಿಮಗೆ ಮಾಡುತ್ತಿರುವ ಅತ್ಯಂತ ಕೆಟ್ಟ ಒಂದೇ ವಿಷಯವನ್ನು mugilu ಹೆಸರಿಸುತ್ತದೆ, ನೀವು ಯಾರು ಎಂಬುದರ ಆಧಾರದ ಮೇಲೆ. ಇದು ಒಂದು ಪಾರದರ್ಶಕ ವ್ಯವಸ್ಥೆ: ಕೆಳಗಿನ ಪ್ರತಿ ಮಿತಿಯೂ ಸಾರ್ವಜನಿಕ, ಮತ್ತು ಪ್ರತಿ ಸಾಲು ಅದರ ಮಿತಿಗಳು ಎಲ್ಲಿಂದ ಬಂದಿವೆ ಎಂದು ಹೇಳುತ್ತದೆ. ಕೇವಲ ಮಾಹಿತಿಗಾಗಿ ಮಾತ್ರ, ಎಂದಿಗೂ ವೈದ್ಯಕೀಯ ಅಥವಾ ಸುರಕ್ಷತಾ ಸಲಹೆಯಲ್ಲ.",
     },
   "One read, never an average": {
     hi: "एक ही रीडिंग, कभी औसत नहीं",
@@ -536,10 +558,10 @@ export const TR: Record<string, Partial<Record<Exclude<Lang, "en">, string>>> = 
     hi: "धूल (µg/m³)",
     kn: "ಧೂಳು (µg/m³)",
   },
-  "Heat takes the worst of feels-like, wet-bulb and WBGT, and the persona toggle bumps a sensitive hazard up one level. Bands come from CPCB (air), IMD and the Australian BoM (heat / cold / wind) and WHO (UV); the air is the nearest station within 50 km, unless it stands over 500 m above or below the place (then Open-Meteo's model, with the station named); fires seen by satellite are shown for context and never scored, because the air reading carries any smoke that reaches you. The full logic is the open {score}, and every layer's source and licence is on {terms}.":
+  "Heat takes the worst of feels-like, wet-bulb and WBGT, and the persona toggle bumps a sensitive hazard up one level. The air is the nearest station within 50 km, unless it stands over 500 m above or below the place (then Open-Meteo's model, with the station named); fires seen by satellite are shown for context and never scored, because the air reading carries any smoke that reaches you. The full logic is the open {score}, and every layer's source and licence is on {terms}.":
     {
-      hi: "गर्मी, महसूस-तापमान, वेट-बल्ब और WBGT में से सबसे बुरा लेती है, और प्रोफ़ाइल टॉगल एक संवेदनशील खतरे को एक स्तर ऊपर कर देता है। ये सीमाएँ CPCB (वायु), IMD और Australian BoM (गर्मी / ठंड / हवा) और WHO (UV) से आती हैं; हवा 50 km के भीतर का सबसे पास का स्टेशन है, जब तक वह जगह से 500 m से ज़्यादा ऊपर या नीचे न हो (तब Open-Meteo का अनुमान, स्टेशन के नाम के साथ); उपग्रह से दिखी आग केवल संदर्भ के लिए दिखाई जाती है और कभी अंक नहीं पाती, क्योंकि आप तक पहुँचने वाला धुआँ वायु रीडिंग में दिखता है। पूरा तर्क खुला {score} है, और हर परत का स्रोत और लाइसेंस {terms} पृष्ठ पर है।",
-      kn: "ಬಿಸಿಲು ಎಂಬುದು ಅನಿಸುವ ತಾಪಮಾನ, ವೆಟ್ ಬಲ್ಬ್ ಮತ್ತು WBGT ಇವುಗಳಲ್ಲಿ ಅತ್ಯಂತ ಕೆಟ್ಟದ್ದನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ, ಮತ್ತು ಪರ್ಸೋನಾ ಟಾಗಲ್ ಆ ಗುಂಪಿಗೆ ಹೆಚ್ಚು ತಟ್ಟುವ ಅಪಾಯವನ್ನು ಒಂದು ಹಂತ ಮೇಲಕ್ಕೆ ಏರಿಸುತ್ತದೆ. ಈ ಮಟ್ಟಗಳು CPCB (ವಾಯು ಗುಣಮಟ್ಟ), IMD ಮತ್ತು Australian BoM (ಬಿಸಿಲು / ಚಳಿ / ಗಾಳಿ) ಮತ್ತು WHO (UV) ಇವುಗಳಿಂದ ಬರುತ್ತವೆ; ವಾಯು ಗುಣಮಟ್ಟ 50 km ಒಳಗಿನ ಹತ್ತಿರದ ನಿಲ್ದಾಣದ್ದು, ಆ ನಿಲ್ದಾಣ ಸ್ಥಳಕ್ಕಿಂತ 500 m ಗಿಂತ ಹೆಚ್ಚು ಮೇಲೆ ಅಥವಾ ಕೆಳಗೆ ಇದ್ದರೆ ಮಾತ್ರ Open-Meteo ಅಂದಾಜು (ನಿಲ್ದಾಣದ ಹೆಸರಿನೊಂದಿಗೆ); ಉಪಗ್ರಹ ಕಂಡ ಬೆಂಕಿಯನ್ನು ಸಂದರ್ಭಕ್ಕಾಗಿ ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ, ಎಂದಿಗೂ ಅಂಕ ನೀಡಲಾಗುವುದಿಲ್ಲ, ಏಕೆಂದರೆ ನಿಮ್ಮನ್ನು ತಲುಪುವ ಹೊಗೆ ವಾಯು ಗುಣಮಟ್ಟದ ರೀಡಿಂಗ್‌ನಲ್ಲಿ ಕಾಣುತ್ತದೆ. ಸಂಪೂರ್ಣ ತರ್ಕವು ಮುಕ್ತ {score} ಆಗಿದೆ, ಮತ್ತು ಪ್ರತಿ ಪದರದ ಮೂಲ ಮತ್ತು ಪರವಾನಗಿ {terms} ಪುಟದಲ್ಲಿದೆ.",
+      hi: "गर्मी, महसूस-तापमान, वेट-बल्ब और WBGT में से सबसे बुरा लेती है, और प्रोफ़ाइल टॉगल एक संवेदनशील खतरे को एक स्तर ऊपर कर देता है। हवा 50 km के भीतर का सबसे पास का स्टेशन है, जब तक वह जगह से 500 m से ज़्यादा ऊपर या नीचे न हो (तब Open-Meteo का अनुमान, स्टेशन के नाम के साथ); उपग्रह से दिखी आग केवल संदर्भ के लिए दिखाई जाती है और कभी अंक नहीं पाती, क्योंकि आप तक पहुँचने वाला धुआँ वायु रीडिंग में दिखता है। पूरा तर्क खुला {score} है, और हर परत का स्रोत और लाइसेंस {terms} पृष्ठ पर है।",
+      kn: "ಬಿಸಿಲು ಎಂಬುದು ಅನಿಸುವ ತಾಪಮಾನ, ವೆಟ್ ಬಲ್ಬ್ ಮತ್ತು WBGT ಇವುಗಳಲ್ಲಿ ಅತ್ಯಂತ ಕೆಟ್ಟದ್ದನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ, ಮತ್ತು ಪರ್ಸೋನಾ ಟಾಗಲ್ ಆ ಗುಂಪಿಗೆ ಹೆಚ್ಚು ತಟ್ಟುವ ಅಪಾಯವನ್ನು ಒಂದು ಹಂತ ಮೇಲಕ್ಕೆ ಏರಿಸುತ್ತದೆ. ವಾಯು ಗುಣಮಟ್ಟ 50 km ಒಳಗಿನ ಹತ್ತಿರದ ನಿಲ್ದಾಣದ್ದು, ಆ ನಿಲ್ದಾಣ ಸ್ಥಳಕ್ಕಿಂತ 500 m ಗಿಂತ ಹೆಚ್ಚು ಮೇಲೆ ಅಥವಾ ಕೆಳಗೆ ಇದ್ದರೆ ಮಾತ್ರ Open-Meteo ಅಂದಾಜು (ನಿಲ್ದಾಣದ ಹೆಸರಿನೊಂದಿಗೆ); ಉಪಗ್ರಹ ಕಂಡ ಬೆಂಕಿಯನ್ನು ಸಂದರ್ಭಕ್ಕಾಗಿ ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ, ಎಂದಿಗೂ ಅಂಕ ನೀಡಲಾಗುವುದಿಲ್ಲ, ಏಕೆಂದರೆ ನಿಮ್ಮನ್ನು ತಲುಪುವ ಹೊಗೆ ವಾಯು ಗುಣಮಟ್ಟದ ರೀಡಿಂಗ್‌ನಲ್ಲಿ ಕಾಣುತ್ತದೆ. ಸಂಪೂರ್ಣ ತರ್ಕವು ಮುಕ್ತ {score} ಆಗಿದೆ, ಮತ್ತು ಪ್ರತಿ ಪದರದ ಮೂಲ ಮತ್ತು ಪರವಾನಗಿ {terms} ಪುಟದಲ್ಲಿದೆ.",
     },
   "terms & attribution": {
     hi: "शर्तें और श्रेय",
@@ -743,10 +765,13 @@ export const TR: Record<string, Partial<Record<Exclude<Lang, "en">, string>>> = 
     kn: "{place} AQI ಈಗ {aqi} ({band}), {km} km ದೂರದ {station} ನಿಲ್ದಾಣದಿಂದ.",
   },
   "air quality station": { hi: "वायु गुणवत्ता स्टेशन", kn: "ವಾಯು ಗುಣಮಟ್ಟ ನಿಲ್ದಾಣ" },
-  "{station} ({city}) AQI {aqi} ({band}) right now, measured by {provider}.": {
-    hi: "{station} ({city}) AQI अभी {aqi} ({band}) है, {provider} द्वारा मापा गया।",
-    kn: "{station} ({city}) AQI ಈಗ {aqi} ({band}), {provider} ಅಳೆದದ್ದು.",
+  "{station} ({city}) AQI {aqi} ({band}), {basis}, measured by {provider}.": {
+    hi: "{station} ({city}) AQI {aqi} ({band}) है, {basis}, {provider} द्वारा मापा गया।",
+    kn: "{station} ({city}) AQI {aqi} ({band}), {basis}, {provider} ಅಳೆದದ್ದು.",
   },
+  "a 24-hour average": { hi: "24 घंटे का औसत", kn: "24 ಗಂಟೆಗಳ ಸರಾಸರಿ" },
+  "a 24-hour average from PM alone": { hi: "केवल PM से 24 घंटे का औसत", kn: "PM ಮಾತ್ರದಿಂದ 24 ಗಂಟೆಗಳ ಸರಾಸರಿ" },
+  "from the last hour only": { hi: "केवल पिछले एक घंटे से", kn: "ಕೊನೆಯ ಒಂದು ಗಂಟೆಯಿಂದ ಮಾತ್ರ" },
   "Measured by {provider}.": { hi: "{provider} द्वारा मापा गया।", kn: "{provider} ಅಳೆದದ್ದು." },
   "No recent reading from this station. Last reading: {time}": {
     hi: "इस स्टेशन से हाल का कोई आँकड़ा नहीं। आखिरी आँकड़ा: {time}",

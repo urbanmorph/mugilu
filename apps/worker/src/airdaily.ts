@@ -82,7 +82,10 @@ export function summarizeDay(day: string, snaps: Snapshot[]): AirDay {
   for (const snap of snaps) {
     const gen = Date.parse(snap.generated_at);
     const hourly = new Map<string, number[]>();
-    for (const s of snap.stations) {
+    for (const raw of snap.stations) {
+      // The hour's own AQI: since 4 Dec 2026 a snapshot's aqi is the 24-hour average where a
+      // station has the hours, and the day's record has always been made of hourly readings.
+      const s = raw.aqi_1h !== undefined ? { ...raw, aqi: raw.aqi_1h } : raw;
       if (s.aqi == null || !s.ts) continue;
       const t = Date.parse(s.ts);
       if (!(t >= from && t < to)) continue;

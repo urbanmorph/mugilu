@@ -9,15 +9,19 @@ import { marked, P, splitAs, splitInto, textPage } from "./text";
 // The live paragraphs, as keys. English renders its markup version; hi/kn their reviewed
 // translation, split at sentence ends to fill the boxes (pages/text.ts).
 const LEAD =
-  "mugilu names the single worst thing the sky is doing to you right now, weighted for who you are. It's a glass box: the thresholds below are public and come from CPCB, IMD, WHO and the Australian BoM. Informational only, never medical or safety advice.";
+  "mugilu names the single worst thing the sky is doing to you right now, weighted for who you are. It's a glass box: every threshold below is public, and each row says where its edges come from. Informational only, never medical or safety advice.";
 const ONE_KEY = `Each hazard is scored 0 to 3 (low, moderate, high, severe). We surface the worst one, named in plain words ("Severe air", "High heat"), with one sentence on what to do. The other readings follow in order of risk. Averaging would hide the thing that matters, so we never average.`;
 const ONE_EN = `Each hazard is scored 0–3 (low · moderate · high · severe). We surface the <b>worst</b> one, named in plain words ("Severe air", "High heat"), with one sentence on what to do. The other readings follow in order of risk. Averaging would hide the thing that matters, so we never average.`;
 const WHO_KEY = `Pick a vulnerability (asthma, older adults, children, outdoor workers, heart) and the hazards that group feels more keenly are bumped up one level (so an asthmatic sees moderate air as "high"). The read then says how that group should take it ("The air is moderate. For asthma & lungs, treat it as high."), and the readings that matter to that group are tagged "for you". When your trigger isn't the headline but is still elevated, a second line surfaces it ("also watch: air is high"). The persona is a toggle you choose: never inferred, never stored.`;
 const WHO_EN = esc(WHO_KEY).replace("toggle you choose", "toggle <b>you</b> choose");
 const NOTE_KEY =
-  "Heat takes the worst of feels-like, wet-bulb and WBGT, and the persona toggle bumps a sensitive hazard up one level. Bands come from CPCB (air), IMD and the Australian BoM (heat / cold / wind) and WHO (UV); the air is the nearest station within 50 km, unless it stands over 500 m above or below the place (then Open-Meteo's model, with the station named); fires seen by satellite are shown for context and never scored, because the air reading carries any smoke that reaches you. The full logic is the open {score}, and every layer's source and licence is on {terms}.";
+  "Heat takes the worst of feels-like, wet-bulb and WBGT, and the persona toggle bumps a sensitive hazard up one level. The air is the nearest station within 50 km, unless it stands over 500 m above or below the place (then Open-Meteo's model, with the station named); fires seen by satellite are shown for context and never scored, because the air reading carries any smoke that reaches you. The full logic is the open {score}, and every layer's source and licence is on {terms}.";
 const NORMAL_KEY =
   "On days when it stands out, the heat layer compares today's modelled high with the normal high for that place and time of year, from 1991-2020 ERA5 reanalysis (Copernicus) via Open-Meteo. It shows only when the two are 3 °C or more apart, and never in the high Himalaya (Ladakh, Lahaul and Spiti, Kinnaur), where the reanalysis runs several degrees too cold. It is not a heatwave declaration, which only IMD makes.";
+
+/** How the AQI is worked out (aqi24.ts, W25). */
+const AQI_KEY =
+  "CPCB's AQI averages each pollutant over 24 hours (8 for carbon monoxide and ozone). mugilu keeps every station's hourly readings and does the same once a station has 16 of the last 24 hours (6 of 8 for those two). The AQI is the worst pollutant's sub-index. CPCB asks for three pollutants, one of them PM2.5 or PM10; a sensor that measures only PM shows a partial AQI, marked so. Until a station has the hours, and for Open-Meteo's model, the AQI is from the latest hour only and says so. Beside a 24-hour AQI, the latest hour's PM2.5 is shown too.";
 
 const MAP_KEY =
   "The map of India on the home page uses the same four levels. When official warnings are in force, it opens on them: each warned area takes its level from the severity IMD or NDMA gives in the alert. Where warnings overlap, the higher level is on top. Otherwise it opens on what is worst.";
@@ -83,6 +87,13 @@ export function renderMethodology(lang: Lang = "en"): string {
     (whole) => P(withLinks(whole)),
   );
 
+  const aqiBody = splitInto(
+    AQI_KEY,
+    AQI_KEY,
+    lang,
+    6,
+    (s) => P(`${s[0]} ${s[1]}`) + cards([P(`${s[2]} ${s[3]}`), P(`${s[4]} ${s[5]}`)], { cols: 2 }),
+  );
   const normalBody = splitInto(
     NORMAL_KEY,
     NORMAL_KEY,
@@ -98,8 +109,8 @@ export function renderMethodology(lang: Lang = "en"): string {
   const words = levels.map((k) => t(LEVEL_WORD[k], lang));
   const heads = levels.map((k, i) => ({ label: trusted(shape(LEVEL_SHAPE[k]) + esc(words[i])), cls: `fill ${k}` }));
   const table = dataTable(
-    [{ label: hazard }, ...heads],
-    THRESHOLD_ROWS.map((r) => [esc(t(r.hazard, lang)), ...r.cells.map(esc)]),
+    [{ label: hazard }, ...heads, { label: t("Where it comes from", lang) }],
+    THRESHOLD_ROWS.map((r) => [esc(t(r.hazard, lang)), ...r.cells.map(esc), esc(t(r.basis, lang))]),
     `${hazard}: ${words.join(", ")}`,
   );
 
@@ -119,6 +130,7 @@ export function renderMethodology(lang: Lang = "en"): string {
       { id: "one", title: t("One read, never an average", lang), icon: "target", body: oneBody },
       { id: "who", title: t("For who you are", lang), icon: "person", body: whoBody },
       { id: "thresholds", title: t("The thresholds", lang), icon: "ruler", body: table + noteBody },
+      { id: "aqi", title: t("How the AQI is worked out", lang), icon: "air", body: aqiBody },
       { id: "normal", title: t("Today against normal", lang), icon: "heat", body: normalBody },
       { id: "map", title: t("The map", lang), icon: "warn", body: mapBody(lang) },
     ],

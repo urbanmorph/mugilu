@@ -83,23 +83,22 @@ export function airLevelOf(band: string | undefined): number | null {
 // hazards count a value at or above an edge; falling ones (cold, fog) at or below
 // / below it. The page words, the home hero and both methodology tables read these.
 export const THRESHOLDS = {
-  /** °C feels-like; IMD heat-wave territory. */
+  /** °C feels-like; mugilu's own (IMD's heatwave rule is on the actual maximum, not feels-like). */
   apparent: [35, 40, 45],
   /** °C wet-bulb; ~31 is the survivability limit. */
   wetBulb: [26, 28, 31],
-  /** °C WBGT (simplified shade estimate; runs hot in dry heat), aligned to BoM's
-   *  categories (30-31 high, 32-34 very high, 35+ extreme) so it contributes
-   *  without over-escalating past the wet-bulb survivability read. */
+  /** °C WBGT (BoM's simplified shade estimate; runs hot in dry heat); mugilu's own edges, set so
+   *  it contributes without over-escalating past the wet-bulb survivability read. */
   wbgt: [30, 32, 35],
-  /** °C feels-like, at or below; IMD cold-wave territory for the plains, severe sub-zero. */
+  /** °C feels-like, at or below; mugilu's own, from IMD's 10 °C cold-wave mark for the plains. */
   cold: [10, 5, 0],
-  /** km/h gusts; IMD squall + high-wind thresholds. */
+  /** km/h gusts; IMD: a squall reaches 22 kt (about 40), a cyclonic storm 34-47 kt (62-88). */
   wind: [40, 62, 88],
-  /** metres of visibility, below. */
+  /** metres of visibility, below; IMD's shallow, moderate and dense fog. */
   fog: [1000, 500, 200],
-  /** µg/m³ dust. */
+  /** µg/m³ dust; mugilu's own (there is no Indian standard for dust alone). */
   dust: [80, 150, 500],
-  /** UV index. Real but mitigable (shade/sunscreen/timing) and chronic, not acute-fatal,
+  /** UV index, WHO's categories. Real but mitigable (shade/sunscreen/timing) and chronic, not acute-fatal,
    *  so it caps at high: very-high 6-10 is a sun-care nudge, extreme 11+ is high. */
   uv: [6, 11],
   /** mm of rain in 24 hours; IMD's heavy, very heavy and extremely heavy. */
@@ -132,22 +131,40 @@ export const uvLevelOf = (index: number) => atOrAbove(index, THRESHOLDS.uv);
 /** The methodology table (caution / high / severe), built from THRESHOLDS so the
  *  published numbers can never drift from the ones the code applies. Hazard labels
  *  are i18n keys. */
-export const THRESHOLD_ROWS: { hazard: string; cells: [string, string, string] }[] = (() => {
+/** Each row's edges and where they come from (`basis`, shown on /methodology and in the MCP): an
+ *  official scheme where mugilu follows one, else "mugilu's own" (W23, 4 Dec 2026). */
+export const THRESHOLD_ROWS: { hazard: string; cells: [string, string, string]; basis: string }[] = (() => {
   const T = THRESHOLDS;
   const deg = (e: readonly number[]) => e.map((x) => `${x}°`) as [string, string, string];
   const plain = (e: readonly number[], pre = "", post = "") =>
     e.map((x) => `${pre}${x}${post}`) as [string, string, string];
   return [
     // CPCB's own bands (airLevelOf): moderate / poor / very poor and severe.
-    { hazard: "Air (AQI)", cells: ["101–200", "201–300", "301+"] },
-    { hazard: "Heat (feels-like)", cells: deg(T.apparent) },
-    { hazard: "Heat (wet-bulb)", cells: deg(T.wetBulb) },
-    { hazard: "Heat (WBGT)", cells: deg(T.wbgt) },
-    { hazard: "Cold (feels-like)", cells: T.cold.map((x) => `≤${x}°`) as [string, string, string] },
-    { hazard: "Wind (gusts, km/h)", cells: plain(T.wind) },
-    { hazard: "Fog (visibility, m)", cells: plain(T.fog, "<") },
-    { hazard: "UV (index)", cells: [`${T.uv[0]}–${T.uv[1] - 1}`, `${T.uv[1]}+`, "-"] },
-    { hazard: "Dust (µg/m³)", cells: plain(T.dust) },
+    { hazard: "Air (AQI)", cells: ["101–200", "201–300", "301+"], basis: "CPCB's AQI bands" },
+    { hazard: "Heat (feels-like)", cells: deg(T.apparent), basis: "mugilu's own" },
+    {
+      hazard: "Heat (wet-bulb)",
+      cells: deg(T.wetBulb),
+      basis: "mugilu's own; 31° is the survivability limit in recent research",
+    },
+    { hazard: "Heat (WBGT)", cells: deg(T.wbgt), basis: "mugilu's own" },
+    {
+      hazard: "Cold (feels-like)",
+      cells: T.cold.map((x) => `≤${x}°`) as [string, string, string],
+      basis: "mugilu's own, from IMD's 10° cold-wave mark for the plains",
+    },
+    {
+      hazard: "Wind (gusts, km/h)",
+      cells: plain(T.wind),
+      basis: "IMD: a squall (about 40) and a cyclonic storm (62 to 88)",
+    },
+    { hazard: "Fog (visibility, m)", cells: plain(T.fog, "<"), basis: "IMD's fog categories" },
+    {
+      hazard: "UV (index)",
+      cells: [`${T.uv[0]}–${T.uv[1] - 1}`, `${T.uv[1]}+`, "-"],
+      basis: "WHO's UV index categories",
+    },
+    { hazard: "Dust (µg/m³)", cells: plain(T.dust), basis: "mugilu's own" },
   ];
 })();
 

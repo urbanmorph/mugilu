@@ -54,9 +54,9 @@ test("both methodology tables are generated from the thresholds the code uses", 
   const html = renderMethodology("en");
   const md = readResource("mugilu://methodology")!.contents[0].text as string;
   for (const r of THRESHOLD_ROWS) {
-    const tr = `<tr><th scope="row">${esc(r.hazard)}</th>${r.cells.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`;
-    assert.ok(html.includes(tr), r.hazard);
-    assert.ok(md.includes(`- ${r.hazard}: ${r.cells.join(" / ")}`), r.hazard);
+    const cells = [...r.cells, r.basis].map((c) => `<td>${esc(c)}</td>`).join("");
+    assert.ok(html.includes(`<tr><th scope="row">${esc(r.hazard)}</th>${cells}</tr>`), r.hazard);
+    assert.ok(md.includes(`- ${r.hazard}: ${r.cells.join(" / ")} (${r.basis})`), r.hazard);
   }
   // UV caps at high: 11+ is the high column, nothing is severe.
   const uv = THRESHOLD_ROWS.find((r) => r.hazard.startsWith("UV"))!;

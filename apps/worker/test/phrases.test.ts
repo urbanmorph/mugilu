@@ -117,11 +117,11 @@ test("factText: the reading, then how mugilu knows it, in short sentences", () =
   const fs = facts(cond());
   assert.equal(
     factText(fact(fs, "air"), "en"),
-    "The air quality is very poor, AQI 351. The Airnet (CSTEP) station Rajanukunte, 6.8 km away, measured it at 08:45 IST.",
+    "The air quality is very poor, AQI 351, from the last hour only. The Airnet (CSTEP) station Rajanukunte, 6.8 km away, measured it at 08:45 IST.",
   );
   assert.equal(
     factText(fact(facts(MODELLED), "air"), "en"),
-    "The air quality is moderate, AQI 111. Open-Meteo models this value. No air station is within 50 km.",
+    "The air quality is moderate, AQI 111, from the last hour only. Open-Meteo models this value. No air station is within 50 km.",
   );
   assert.equal(
     factText(fact(fs, "temp"), "en"),
@@ -143,11 +143,11 @@ test("factText: Hindi and Kannada keep the station's own name and use the site's
   const air = fact(facts(cond()), "air");
   assert.equal(
     factText(air, "hi"),
-    "वायु गुणवत्ता बहुत खराब है, AQI 351। Airnet (CSTEP) के Rajanukunte स्टेशन ने इसे 08:45 IST पर मापा। स्टेशन 6.8 km दूर है।",
+    "वायु गुणवत्ता बहुत खराब है, AQI 351, केवल पिछले एक घंटे से। Airnet (CSTEP) के Rajanukunte स्टेशन ने इसे 08:45 IST पर मापा। स्टेशन 6.8 km दूर है।",
   );
   assert.equal(
     factText(air, "kn"),
-    "ವಾಯು ಗುಣಮಟ್ಟ ತುಂಬಾ ಕೆಟ್ಟದಾಗಿದೆ, AQI 351. Airnet (CSTEP) ಜಾಲದ Rajanukunte ನಿಲ್ದಾಣ ಇದನ್ನು 08:45 IST ಕ್ಕೆ ಅಳೆದಿದೆ. ನಿಲ್ದಾಣ 6.8 km ದೂರದಲ್ಲಿದೆ.",
+    "ವಾಯು ಗುಣಮಟ್ಟ ತುಂಬಾ ಕೆಟ್ಟದಾಗಿದೆ, AQI 351, ಕೊನೆಯ ಒಂದು ಗಂಟೆಯಿಂದ ಮಾತ್ರ. Airnet (CSTEP) ಜಾಲದ Rajanukunte ನಿಲ್ದಾಣ ಇದನ್ನು 08:45 IST ಕ್ಕೆ ಅಳೆದಿದೆ. ನಿಲ್ದಾಣ 6.8 km ದೂರದಲ್ಲಿದೆ.",
   );
 });
 
