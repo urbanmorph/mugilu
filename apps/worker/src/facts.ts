@@ -51,8 +51,9 @@ export type Fact =
       key: "air";
       aqi: number;
       band: AirBand;
-      /** How the AQI was reached: CPCB's 24-hour averages, the same from PM alone, or the latest hour. */
-      basis: "24h" | "24h-pm" | "1h";
+      /** How the AQI was reached: CPCB's 24-hour averages, the same from fewer than three
+       *  pollutants (partial), or the latest hour. */
+      basis: "24h" | "24h-partial" | "1h";
       /** The latest hour's PM2.5 (µg/m³), said beside a 24-hour AQI. */
       pm25_1h?: number;
     })
@@ -110,7 +111,7 @@ export function facts(c: Conditions, now = new Date()): Fact[] {
       key: "air",
       aqi: a.aqi,
       band: a.band,
-      basis: a.aqi_basis !== "24h" ? "1h" : a.aqi_partial ? "24h-pm" : "24h",
+      basis: a.aqi_basis !== "24h" ? "1h" : a.aqi_partial ? "24h-partial" : "24h",
       ...(a.aqi_basis === "24h" && a.pollutants.pm25 != null && { pm25_1h: Math.round(a.pollutants.pm25) }),
       level: lv(airLevelOf(a.band)),
       source: a.station

@@ -200,7 +200,7 @@ test("the air sentence says how its AQI was reached, in en, hi and kn", async ()
   assert.match(say(full, "kn"), /AQI 132, 24 ಗಂಟೆಗಳ ಸರಾಸರಿ\..*ಕೊನೆಯ ಒಂದು ಗಂಟೆಯಲ್ಲಿ PM2\.5 200 µg\/m³ ಇತ್ತು\.$/);
   assert.match(
     say({ ...full, aqi_partial: true }, "en"),
-    /^The air quality is moderate, AQI 132, a 24-hour average from PM alone\./,
+    /^The air quality is moderate, AQI 132, a partial 24-hour average\./,
   );
   assert.match(
     say({ aqi_basis: "1h", aqi: 362, band: "vpoor", aqi_1h: 362 }, "en"),
@@ -237,7 +237,7 @@ test("the station page says how its AQI was reached, not 'right now'", async () 
   assert.match(renderStationPage(s, [], true, "hi"), /24 घंटे का औसत/);
   assert.match(renderStationPage(s, [], true, "kn"), /24 ಗಂಟೆಗಳ ಸರಾಸರಿ/);
   const pm = renderStationPage({ ...s, aqi_partial: true }, [], true, "en");
-  assert.match(pm, /a 24-hour average from PM alone/);
+  assert.match(pm, /a partial 24-hour average/);
   const hour = renderStationPage({ ...s, aqi_basis: "1h" }, [], true, "en");
   assert.match(hour, /from the last hour only/);
 });
@@ -248,4 +248,32 @@ test("the rolling store is never served: it holds the private networks' hours", 
   const w = (await import("./helpers/worker")).testWorker();
   await (w.env.OAQ_R2 as any).put(AIR_HOURS_KEY, "{}");
   assert.equal((await w.get(`/${AIR_HOURS_KEY}`)).status, 404);
+});
+
+// 5 Dec 2026, live: 14 hours after the store began, ozone and CO (6 of 8 hours) qualified while PM
+// (16 of 24) had not, and Delhi read "moderate, AQI 113" from ozone alone with the last hour's PM2.5
+// at 164. A 24-hour AQI needs PM2.5 or PM10 among its averages; without them the 1-hour AQI stands.
+test("rollingAqi: no 24-hour AQI without PM among the averages", async () => {
+  const { rollingAqi, withRollingAqi } = await import("../src/aqi24");
+  const store = await filled("a", 14, () => ({ pm25: 164, pm10: 250, no2: 40, co: 1.2, o3: 30 }));
+  assert.equal(rollingAqi(store, "a", NOW), null, "ozone and CO have 8 hours, PM has 14 of 16");
+  const [a] = withRollingAqi([station("a", { pm25: 164, pm10: 250, no2: 40, co: 1.2, o3: 30 })], store, NOW);
+  assert.equal(a.aqi_basis, "1h");
+  assert.equal(a.band, "vpoor");
+});
+
+test("a partial 24-hour AQI says partial, whatever pollutants it has", async () => {
+  const { chooseAir } = await import("../src/conditions");
+  const { facts } = await import("../src/facts");
+  const { factText } = await import("../src/phrases");
+  const say = (lang: "en" | "hi" | "kn") =>
+    factText(
+      facts(
+        placeOf(chooseAir(near({ aqi_basis: "24h", aqi_hours: 18, aqi_partial: true, aqi_1h: 140 }), null, undefined)),
+      ).find((f) => f.key === "air")!,
+      lang,
+    );
+  assert.match(say("en"), /^The air quality is moderate, AQI 132, a partial 24-hour average\./);
+  assert.match(say("hi"), /AQI 132, आंशिक 24 घंटे का औसत।/);
+  assert.match(say("kn"), /AQI 132, ಭಾಗಶಃ 24 ಗಂಟೆಗಳ ಸರಾಸರಿ\./);
 });

@@ -58,8 +58,8 @@ export function recordHour(store: AirHours | null, stations: NormalizedStation[]
 /** How a station's AQI was reached. */
 export type RollingAqi = { aqi: number; basis: "24h"; hours: number; partial: boolean; pollutant_count: number };
 
-/** The station's AQI by CPCB's method over the hours before `now`, or null when no pollutant has
- *  the hours it needs. */
+/** The station's AQI by CPCB's method over the hours before `now`, or null when neither PM2.5 nor
+ *  PM10 has the hours it needs. */
 export function rollingAqi(store: AirHours | null, id: string, now: number): RollingAqi | null {
   const hours = Object.entries(store?.stations[id] ?? {});
   const subs: [Pollutant, number][] = [];
@@ -71,14 +71,15 @@ export function rollingAqi(store: AirHours | null, id: string, now: number): Rol
     const s = subIndex(k, values.reduce((a, b) => a + b, 0) / values.length);
     if (s != null) subs.push([k, s]);
   }
-  if (!subs.length) return null;
-  const withPm = subs.some(([k]) => k === "pm25" || k === "pm10");
+  // CPCB's index rests on PM: without PM2.5 or PM10 among the averages there is no 24-hour AQI
+  // (5 Dec 2026: ozone alone, at 6 of 8 hours, read Delhi "moderate" under PM2.5 at 164).
+  if (!subs.some(([k]) => k === "pm25" || k === "pm10")) return null;
   const day = hourOf(now - 23 * HOUR);
   return {
     aqi: Math.max(...subs.map(([, s]) => s)),
     basis: "24h",
     hours: hours.filter(([h]) => h >= day).length,
-    partial: subs.length < 3 || !withPm,
+    partial: subs.length < 3,
     pollutant_count: subs.length,
   };
 }
