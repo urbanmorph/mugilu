@@ -21,7 +21,7 @@ import {
   shape,
   wrap,
 } from "../ui/components";
-import { airLead, dayChart, dayLabel, HAZARD_DEFS, type HazardDef } from "../ui/history";
+import { airLead, dayChart, dayLabel, HAZARD_DEFS, pm25Chart, pm25Lines, type HazardDef } from "../ui/history";
 
 // A named place's trend page, /c/{slug}/trends: every hazard mugilu reads, a day at a time over
 // the last 7, 30 or 90 days (placedaily.ts keeps the record), in the order of the risk it
@@ -158,6 +158,19 @@ function calmPanel(calm: Read[], tr: PlaceTrend, lang: Lang): string {
   );
 }
 
+/** The days over the 24-hour PM2.5 limits, with the day's PM2.5 charted; "" when no day has it. */
+function pm25Panel(tr: PlaceTrend, lang: Lang): string {
+  const pm = pm25Lines(tr, lang);
+  if (!pm) return "";
+  return panel(
+    `<p class="t-lead">${esc(pm.lead)}</p>` +
+      `<p class="t-meta">${esc(t("Each bar is a day's average PM2.5 (µg/m³), from every network's stations.", lang))}</p>` +
+      pm25Chart(tr, lang) +
+      `<p class="t-meta">${esc(pm.meta)} <a href="${lp("/methodology", lang)}#pm25">${esc(t("How the days are counted", lang))}</a></p>`,
+    { title: t("PM2.5 against the daily limits", lang), icon: "air", tag: "section", id: "t-pm25" },
+  );
+}
+
 export function renderTrendsPage(place: SlugPlace, tr: PlaceTrend | null, span: TrendSpan, lang: Lang): string {
   const name = place.name;
   const base = `/c/${place.slug}/trends`;
@@ -254,6 +267,7 @@ export function renderTrendsPage(place: SlugPlace, tr: PlaceTrend | null, span: 
       to: dayLabel(tr.days.at(-1)!, lang),
     },
   );
+  const pm25 = pm25Panel(tr, lang);
   const warnings = notice(
     "info",
     esc(
@@ -268,6 +282,7 @@ export function renderTrendsPage(place: SlugPlace, tr: PlaceTrend | null, span: 
     band(head(lead) + period) +
       band(finding) +
       band(overview) +
+      (pm25 ? band(pm25) : "") +
       band(
         `<div class="tgrid">${raised.map((r) => hazardPanel(r, tr, lang)).join("")}${calmPanel(calm, tr, lang)}</div>`,
       ) +

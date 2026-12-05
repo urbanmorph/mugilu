@@ -2135,6 +2135,52 @@ export const TR: Record<string, Partial<Record<Exclude<Lang, "en">, string>>> = 
     hi: "सभी {d} दिन वायु अच्छी या संतोषजनक रही।",
     kn: "ಎಲ್ಲಾ {d} ದಿನಗಳೂ ವಾಯು ಉತ್ತಮ ಅಥವಾ ತೃಪ್ತಿಕರ ಮಟ್ಟದಲ್ಲಿತ್ತು.",
   },
+  "On a place's trends, mugilu counts the days its air was over the 24-hour PM2.5 limits: WHO's guideline of 15 µg/m³ (2021) and India's standard of 60 µg/m³ (CPCB, 2009). A station's day counts when it has 16 or more hours of readings, and a place's day is the middle of its stations: within 5 km where 20 or more stations lie within 25 km, otherwise within 25 km. Every network counts the same, CPCB's monitors and the low-cost sensors alike. A sensor that, on 3 of its last 7 days, read under 2 µg/m³, the same all day, or over three times or under a third of the stations within 10 km is left out until it reads true again. Over 51 days, two CPCB monitors within 2 km of each other fell on the same side of India's limit on 79% of days, a low-cost sensor and a CPCB monitor on 74 to 78%. So each count is approximate, and the air record behind it starts on 15 October 2026.":
+    {
+      hi: "किसी जगह के रुझानों में mugilu उन दिनों को गिनता है जब वहाँ की हवा PM2.5 की 24 घंटे की सीमाओं से ऊपर रही: WHO का 15 µg/m³ का दिशानिर्देश (2021) और भारत का 60 µg/m³ का मानक (CPCB, 2009)। किसी स्टेशन का दिन तब गिना जाता है जब उसके पास 16 या अधिक घंटों की रीडिंग हो, और किसी जगह का दिन उसके स्टेशनों का बीच वाला मान होता है: जहाँ 25 km के भीतर 20 या अधिक स्टेशन हों वहाँ 5 km के भीतर के, अन्यथा 25 km के भीतर के। हर नेटवर्क एक समान गिना जाता है, CPCB के मॉनिटर और कम लागत वाले सेंसर दोनों। जो सेंसर अपने पिछले 7 में से 3 दिन 2 µg/m³ से कम, पूरे दिन एक ही मान, या 10 km के भीतर के स्टेशनों से तीन गुना से अधिक या एक तिहाई से कम पढ़े, उसे तब तक छोड़ दिया जाता है जब तक वह फिर से सही न पढ़ने लगे। 51 दिनों में, एक-दूसरे से 2 km के भीतर के दो CPCB मॉनिटर 79% दिनों में भारत की सीमा के एक ही ओर रहे, और एक कम लागत वाला सेंसर और एक CPCB मॉनिटर 74 से 78% दिनों में। इसलिए हर गिनती अनुमानित है, और इसके पीछे का वायु रिकॉर्ड 15 अक्टूबर 2026 से शुरू होता है।",
+      kn: "ಒಂದು ಸ್ಥಳದ ಪ್ರವೃತ್ತಿಗಳಲ್ಲಿ, ಅಲ್ಲಿನ ಗಾಳಿ PM2.5 ನ 24 ಗಂಟೆಗಳ ಮಿತಿಗಳನ್ನು ಮೀರಿದ ದಿನಗಳನ್ನು mugilu ಎಣಿಸುತ್ತದೆ: WHO ನ 15 µg/m³ ಮಾರ್ಗಸೂಚಿ (2021) ಮತ್ತು ಭಾರತದ 60 µg/m³ ಮಾನದಂಡ (CPCB, 2009). ಒಂದು ನಿಲ್ದಾಣಕ್ಕೆ 16 ಅಥವಾ ಹೆಚ್ಚು ಗಂಟೆಗಳ ರೀಡಿಂಗ್ ಇದ್ದಾಗ ಅದರ ದಿನವನ್ನು ಎಣಿಸಲಾಗುತ್ತದೆ, ಮತ್ತು ಒಂದು ಸ್ಥಳದ ದಿನ ಅದರ ನಿಲ್ದಾಣಗಳ ಮಧ್ಯದ ಮೌಲ್ಯ: 25 km ಒಳಗೆ 20 ಅಥವಾ ಹೆಚ್ಚು ನಿಲ್ದಾಣಗಳಿರುವಲ್ಲಿ 5 km ಒಳಗಿನವು, ಇಲ್ಲದಿದ್ದರೆ 25 km ಒಳಗಿನವು. ಪ್ರತಿ ಜಾಲವನ್ನೂ ಒಂದೇ ರೀತಿ ಎಣಿಸಲಾಗುತ್ತದೆ, CPCB ಯ ಮಾನಿಟರ್‌ಗಳು ಮತ್ತು ಕಡಿಮೆ ವೆಚ್ಚದ ಸಂವೇದಕಗಳು ಎರಡೂ. ತನ್ನ ಕೊನೆಯ 7 ದಿನಗಳಲ್ಲಿ 3 ದಿನ 2 µg/m³ ಗಿಂತ ಕಡಿಮೆ, ಇಡೀ ದಿನ ಒಂದೇ ಮೌಲ್ಯ, ಅಥವಾ 10 km ಒಳಗಿನ ನಿಲ್ದಾಣಗಳಿಗಿಂತ ಮೂರು ಪಟ್ಟು ಹೆಚ್ಚು ಅಥವಾ ಮೂರನೇ ಒಂದಕ್ಕಿಂತ ಕಡಿಮೆ ತೋರಿಸಿದ ಸಂವೇದಕವನ್ನು, ಅದು ಮತ್ತೆ ಸರಿಯಾಗಿ ತೋರಿಸುವವರೆಗೆ ಹೊರಗಿಡಲಾಗುತ್ತದೆ. 51 ದಿನಗಳಲ್ಲಿ, ಪರಸ್ಪರ 2 km ಒಳಗಿರುವ ಎರಡು CPCB ಮಾನಿಟರ್‌ಗಳು 79% ದಿನಗಳಲ್ಲಿ ಭಾರತದ ಮಿತಿಯ ಒಂದೇ ಬದಿಯಲ್ಲಿದ್ದವು, ಕಡಿಮೆ ವೆಚ್ಚದ ಸಂವೇದಕ ಮತ್ತು CPCB ಮಾನಿಟರ್ 74 ರಿಂದ 78% ದಿನಗಳಲ್ಲಿ. ಆದ್ದರಿಂದ ಪ್ರತಿ ಎಣಿಕೆಯೂ ಅಂದಾಜು, ಮತ್ತು ಅದರ ಹಿಂದಿನ ವಾಯು ದಾಖಲೆ 15 ಅಕ್ಟೋಬರ್ 2026 ರಿಂದ ಆರಂಭವಾಗುತ್ತದೆ.",
+    },
+  "Days over the PM2.5 limits": {
+    hi: "PM2.5 की सीमाओं से ऊपर के दिन",
+    kn: "PM2.5 ಮಿತಿಗಳನ್ನು ಮೀರಿದ ದಿನಗಳು",
+  },
+  "PM2.5 against the daily limits": {
+    hi: "दैनिक सीमाओं की तुलना में PM2.5",
+    kn: "ದೈನಿಕ ಮಿತಿಗಳಿಗೆ ಹೋಲಿಸಿದರೆ PM2.5",
+  },
+  "How the days are counted": {
+    hi: "दिन कैसे गिने जाते हैं",
+    kn: "ದಿನಗಳನ್ನು ಹೇಗೆ ಎಣಿಸಲಾಗುತ್ತದೆ",
+  },
+  "PM2.5 was over WHO's daily guideline ({who} µg/m³) on {w} of {d} days with a reading, and over India's daily limit ({india} µg/m³) on {i}.":
+    {
+      hi: "रीडिंग वाले {d} दिनों में से {w} दिन PM2.5 WHO के दैनिक दिशानिर्देश ({who} µg/m³) से ऊपर रहा, और {i} दिन भारत की दैनिक सीमा ({india} µg/m³) से ऊपर।",
+      kn: "ರೀಡಿಂಗ್ ಇದ್ದ {d} ದಿನಗಳಲ್ಲಿ {w} ದಿನ PM2.5, WHO ನ ದೈನಿಕ ಮಾರ್ಗಸೂಚಿಯನ್ನು ({who} µg/m³) ಮೀರಿತ್ತು, ಮತ್ತು {i} ದಿನ ಭಾರತದ ದೈನಿಕ ಮಿತಿಯನ್ನು ({india} µg/m³) ಮೀರಿತ್ತು.",
+    },
+  "From 1 station, {km} km away.": {
+    hi: "1 स्टेशन से, {km} km दूर।",
+    kn: "1 ನಿಲ್ದಾಣದಿಂದ, {km} km ದೂರ.",
+  },
+  "From up to {s} stations within {r} km.": {
+    hi: "{r} km के भीतर अधिकतम {s} स्टेशनों से।",
+    kn: "{r} km ಒಳಗಿನ ಗರಿಷ್ಠ {s} ನಿಲ್ದಾಣಗಳಿಂದ.",
+  },
+  "Monitors 2 km apart disagree about India's limit on about 1 day in {n}, so these counts are approximate.": {
+    hi: "2 km की दूरी वाले मॉनिटर लगभग {n} में से 1 दिन भारत की सीमा पर असहमत होते हैं, इसलिए ये गिनतियाँ अनुमानित हैं।",
+    kn: "2 km ಅಂತರದ ಮಾನಿಟರ್‌ಗಳು ಸುಮಾರು {n} ದಿನಗಳಲ್ಲಿ 1 ದಿನ ಭಾರತದ ಮಿತಿಯ ಬಗ್ಗೆ ಭಿನ್ನವಾಗಿರುತ್ತವೆ, ಆದ್ದರಿಂದ ಈ ಎಣಿಕೆಗಳು ಅಂದಾಜು.",
+  },
+  "PM2.5, the average of each day, for {n} days": {
+    hi: "PM2.5, हर दिन का औसत, {n} दिनों का",
+    kn: "PM2.5, ಪ್ರತಿ ದಿನದ ಸರಾಸರಿ, {n} ದಿನಗಳದ್ದು",
+  },
+  India: {
+    hi: "भारत",
+    kn: "ಭಾರತ",
+  },
+  "Each bar is a day's average PM2.5 (µg/m³), from every network's stations.": {
+    hi: "हर पट्टी एक दिन का औसत PM2.5 (µg/m³) है, हर नेटवर्क के स्टेशनों से।",
+    kn: "ಪ್ರತಿ ಪಟ್ಟಿ ಒಂದು ದಿನದ ಸರಾಸರಿ PM2.5 (µg/m³), ಪ್ರತಿ ಜಾಲದ ನಿಲ್ದಾಣಗಳಿಂದ.",
+  },
   "Each bar is a day: the worst AQI of the one station within 25 km.": {
     hi: "हर पट्टी एक दिन है: 25 km के भीतर के एकमात्र स्टेशन का सबसे खराब AQI।",
     kn: "ಪ್ರತಿ ಪಟ್ಟಿ ಒಂದು ದಿನ: 25 km ಒಳಗಿನ ಏಕೈಕ ನಿಲ್ದಾಣದ ಅತಿ ಕೆಟ್ಟ AQI.",

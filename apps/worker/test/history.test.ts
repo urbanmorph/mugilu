@@ -257,3 +257,21 @@ test("the 30-day panel: the air's lead stays in view; the chart folds on phones 
   assert.ok(lead >= 0 && fold > lead, "the lead, then the fold");
   assert.ok(html.indexOf("Each bar is a day", fold) > fold, "how the chart is made, inside the fold");
 });
+
+// W27: the place panel says the days over the PM2.5 limits under the air's lead, in every language.
+test("historyPanel: the days over the PM2.5 limits under the air's lead", () => {
+  const pm25 = flat(70);
+  pm25[0] = 12;
+  pm25[1] = null;
+  const tr = { ...trend(), pm25, pm25_stations: flat(3), pm25_km: flat(5), pm25_nearest_km: flat(1.2) };
+  const s = text(historyPanel(tr, "en"));
+  assert.match(
+    s,
+    /PM2\.5 was over WHO(?:'|&#39;)s daily guideline \(15 µg\/m³\) on 28 of 29 days with a reading, and over India(?:'|&#39;)s daily limit \(60 µg\/m³\) on 28\./,
+  );
+  assert.match(s, /From up to 3 stations within 5 km\./);
+  assert.ok(s.indexOf("PM2.5 was over") > s.indexOf("Air was"), "after the air's lead");
+  assert.doesNotMatch(text(historyPanel(trend(), "en")), /PM2\.5 was over/, "no PM2.5 day: no line");
+  for (const lang of ["hi", "kn"] as const)
+    assert.doesNotMatch(text(historyPanel(tr, lang)), /days with a reading|approximate/, lang);
+});

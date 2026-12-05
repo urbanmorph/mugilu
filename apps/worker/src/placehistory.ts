@@ -1,6 +1,7 @@
 import { DISCLAIMER } from "./conditions";
 import type { Env } from "./index";
-import { loadPlaceTrend, PLACE_DAILY_START, SERIES, type PlaceTrend } from "./placedaily";
+import { AIR_RECORD_START, loadPlaceTrend, PLACE_DAILY_START, SERIES, type PlaceTrend } from "./placedaily";
+import { AGREE_INDIA, INDIA_PM25, pm25Days, WHO_PM25 } from "./pm25day";
 import { hazardReads, sliceTrend } from "./pages/trends";
 import { RISK_BANDS } from "./score";
 import type { SlugPlace } from "./slugs";
@@ -25,6 +26,10 @@ const UNITS = {
   uv_max: "UV index",
   vis_min_m: "m",
   dust_max: "µg/m³",
+  pm25: "µg/m³, the day's average PM2.5: the middle of the stations that count",
+  pm25_stations: "stations that counted",
+  pm25_km: "km, the radius used (5 in a metro, else 25)",
+  pm25_nearest_km: "km, the nearest station that counted",
 };
 
 export function placeHistory(place: SlugPlace, tr: PlaceTrend, span: HistorySpan) {
@@ -32,6 +37,7 @@ export function placeHistory(place: SlugPlace, tr: PlaceTrend, span: HistorySpan
     date,
     ...Object.fromEntries(SERIES.map((k) => [k, tr[k][i] ?? null])),
   })) as ({ date: string } & Record<(typeof SERIES)[number], number | null>)[];
+  const pm25 = pm25Days(tr);
   return {
     schema: "mugilu.place_history",
     version: 1,
@@ -41,6 +47,8 @@ export function placeHistory(place: SlugPlace, tr: PlaceTrend, span: HistorySpan
     to: tr.days.at(-1) ?? null,
     /** The first day of the record for any place: there is nothing before it. */
     record_starts: PLACE_DAILY_START,
+    /** The first day with air (the snapshots before it kept no reading times). */
+    air_record_starts: AIR_RECORD_START,
     /** The most air stations within 25 km on any day. */
     max_stations: tr.stations,
     units: UNITS,
@@ -60,6 +68,20 @@ export function placeHistory(place: SlugPlace, tr: PlaceTrend, span: HistorySpan
       worst_level: RISK_BANDS[r.worst] ?? null,
       peak: r.peak ? { value: r.peak.v, date: r.peak.day } : null,
     })),
+    /** The days over the 24-hour PM2.5 limits, of the days with a figure (null: none). Every
+     *  network counts; faulty sensors are left out. Approximate: two monitors within 2 km fall on
+     *  the same side of India's limit on `agreement_india` of days. */
+    pm25_limits: pm25 && {
+      who_ug_m3: WHO_PM25,
+      india_ug_m3: INDIA_PM25,
+      days_with_data: pm25.d,
+      days_over_who: pm25.over_who,
+      days_over_india: pm25.over_india,
+      max_stations: pm25.stations,
+      radius_km: pm25.km,
+      nearest_km: pm25.nearest_km,
+      agreement_india: AGREE_INDIA,
+    },
     days,
     attribution: buildAttribution([...Object.keys(AIR_PROVIDERS), "open-meteo", "firms"]),
     disclaimer: DISCLAIMER,
@@ -70,7 +92,7 @@ export type PlaceHistory = ReturnType<typeof placeHistory>;
 const day = (d: string) =>
   new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 /** The record's first day in words ("22 Aug 2026"), for the MCP's descriptions. */
-export const RECORD_STARTS = day(PLACE_DAILY_START);
+export const RECORD_STARTS = `${day(PLACE_DAILY_START)} (air from ${day(AIR_RECORD_START)})`;
 
 /** The record in a few lines: the period, each hazard's raised days and peak, the limits. */
 export function placeHistoryText(h: PlaceHistory): string {
@@ -84,9 +106,14 @@ export function placeHistoryText(h: PlaceHistory): string {
     const peak = z.peak ? `; peak ${value} on ${z.peak.date}` : "";
     lines.push(`- ${z.name}: ${raised.length ? raised.join(", ") : "low every day"} (of ${z.days_with_data})${peak}.`);
   }
+  const pm = h.pm25_limits;
+  if (pm)
+    lines.push(
+      `- PM2.5: over WHO's daily guideline (${pm.who_ug_m3} µg/m³) on ${pm.days_over_who} of ${pm.days_with_data} days with a reading, over India's daily limit (${pm.india_ug_m3} µg/m³) on ${pm.days_over_india}; approximate (monitors 2 km apart agree on India's limit on ${Math.round(pm.agreement_india * 100)}% of days).`,
+    );
   lines.push(
     "",
-    `Daily figures in structuredContent.days. The record starts ${day(h.record_starts)}: there is nothing before it.`,
+    `Daily figures in structuredContent.days. The record starts ${day(h.record_starts)} (air from ${day(h.air_record_starts)}): there is nothing before it.`,
   );
   return lines.join("\n");
 }

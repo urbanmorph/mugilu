@@ -16,6 +16,7 @@ import {
 } from "../score";
 import { LEVEL_SHAPE, LEVEL_WORD, fold, linkButton, panel, shape, type IconName } from "./components";
 import { AIR_KM, TREND_DAYS } from "../placedaily";
+import { AGREE_INDIA, INDIA_PM25, pm25Days, WHO_PM25 } from "../pm25day";
 
 // The place page's "Last 30 days" (placedaily.ts keeps the record): the air a day at a time, a
 // bar a day filled by its level with the level edges drawn, so the level reads from position as
@@ -266,6 +267,49 @@ export function airLead(levels: number[], lang: Lang): string {
   return t("Air was good or satisfactory on every one of {d} days.", lang, { d });
 }
 
+/** The days over the 24-hour PM2.5 limits (W27, pm25day.ts): the count, WHO's guideline first,
+ *  of the days with a figure; where it comes from; how far to trust it. "" when no day has one. */
+export function pm25Lines(tr: PlaceTrend, lang: Lang): { lead: string; meta: string } | null {
+  const r = pm25Days(tr);
+  if (!r) return null;
+  const lead = t(
+    "PM2.5 was over WHO's daily guideline ({who} µg/m³) on {w} of {d} days with a reading, and over India's daily limit ({india} µg/m³) on {i}.",
+    lang,
+    { who: WHO_PM25, w: r.over_who, d: r.d, india: INDIA_PM25, i: r.over_india },
+  );
+  const from =
+    r.stations === 1
+      ? t("From 1 station, {km} km away.", lang, { km: kmText(r.nearest_km) })
+      : t("From up to {s} stations within {r} km.", lang, { s: r.stations, r: r.km });
+  const trust = t(
+    "Monitors 2 km apart disagree about India's limit on about 1 day in {n}, so these counts are approximate.",
+    lang,
+    { n: Math.round(1 / (1 - AGREE_INDIA)) },
+  );
+  return { lead, meta: `${from} ${trust}` };
+}
+
+/** The day's PM2.5 a bar a day, with the two limits drawn. */
+export function pm25Chart(tr: PlaceTrend, lang: Lang): string {
+  return dayChart({
+    days: tr.days,
+    lang,
+    label: t("PM2.5, the average of each day, for {n} days", lang, { n: tr.days.length }),
+    lines: [
+      { v: WHO_PM25, num: String(WHO_PM25), word: "WHO" },
+      { v: INDIA_PM25, num: String(INDIA_PM25), word: t("India", lang) },
+    ],
+    bars: tr.pm25.map((v, i) =>
+      v == null
+        ? null
+        : {
+            segs: [{ v, cls: v > INDIA_PM25 ? "high" : v > WHO_PM25 ? "moderate" : "low" }],
+            title: `${dayLabel(tr.days[i], lang)}: PM2.5 ${v} µg/m³`,
+          },
+    ),
+  });
+}
+
 /** The "Last 30 days" panel, or "" when there is nothing to show. */
 /** The named place whose record a point borrows (or the nearest one, too far to borrow), by
  *  the name the page gives it, and its distance from the point. */
@@ -323,8 +367,10 @@ export function historyPanel(
         ? t("Each bar is a day: the worst AQI of the one station within 25 km.", lang)
         : t("Each bar is a day: the worst AQI of the middle station of {s} within 25 km.", lang, { s: tr.stations });
     // The lead stays in view; the chart and how it is made fold on phones (W9).
+    const pm = pm25Lines(tr, lang);
     parts.push(
       `<p class="t-lead">${esc(airLead(airVals.map(airLevel), lang))}</p>` +
+        (pm ? `<p>${esc(pm.lead)}</p><p class="t-meta">${esc(pm.meta)}</p>` : "") +
         fold(
           t("The air, day by day", lang),
           `<p class="t-meta">${esc(source)} ${esc(t("Measured.", lang))}` +

@@ -91,7 +91,7 @@ test("text pages: every split paragraph fills its boxes in every language (no fa
     // normal in cards.
     const m = renderMethodology(lang);
     assert.equal(count(m, /<p class="pull">/g), 2, `methodology ${lang}`);
-    assert.equal(count(m, /<div class="card( quiet)?">/g), 2 + 3 + 3 + 2 + 2, `methodology cards ${lang}`);
+    assert.equal(count(m, /<div class="card( quiet)?">/g), 2 + 3 + 3 + 2 + 2 + 2, `methodology cards ${lang}`);
     assert.match(m, /<p class="t-meta lead2">/, `methodology lead2 ${lang}`);
     // Terms: the warranty in three parts, privacy in eight labelled rows (five, then retention,
     // any age and your choices).
