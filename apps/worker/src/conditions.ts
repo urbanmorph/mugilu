@@ -115,7 +115,9 @@ function measuredAir(s: NearStation): AirConditions {
 /** How an AQI was reached, for the Markdown. */
 function aqiBasisWords(a: AirConditions): string {
   if (a.aqi_basis !== "24h") return "latest hour only (indicative)";
-  const method = a.aqi_partial ? "24-hour average from PM alone (partial)" : "24-hour average (CPCB method)";
+  const method = a.aqi_partial
+    ? "partial 24-hour average (fewer than three pollutants)"
+    : "24-hour average (CPCB method)";
   return a.aqi_1h != null && a.aqi_1h !== a.aqi ? `${method}; last hour: AQI ${a.aqi_1h}` : method;
 }
 

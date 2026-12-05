@@ -101,7 +101,7 @@ export function renderStationPage(
       s.aqi_basis !== "24h"
         ? "from the last hour only"
         : s.aqi_partial
-          ? "a 24-hour average from PM alone"
+          ? "a partial 24-hour average"
           : "a 24-hour average",
       lang,
     ),

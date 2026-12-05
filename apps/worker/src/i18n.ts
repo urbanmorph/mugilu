@@ -770,7 +770,7 @@ export const TR: Record<string, Partial<Record<Exclude<Lang, "en">, string>>> = 
     kn: "{station} ({city}) AQI {aqi} ({band}), {basis}, {provider} ಅಳೆದದ್ದು.",
   },
   "a 24-hour average": { hi: "24 घंटे का औसत", kn: "24 ಗಂಟೆಗಳ ಸರಾಸರಿ" },
-  "a 24-hour average from PM alone": { hi: "केवल PM से 24 घंटे का औसत", kn: "PM ಮಾತ್ರದಿಂದ 24 ಗಂಟೆಗಳ ಸರಾಸರಿ" },
+  "a partial 24-hour average": { hi: "आंशिक 24 घंटे का औसत", kn: "ಭಾಗಶಃ 24 ಗಂಟೆಗಳ ಸರಾಸರಿ" },
   "from the last hour only": { hi: "केवल पिछले एक घंटे से", kn: "ಕೊನೆಯ ಒಂದು ಗಂಟೆಯಿಂದ ಮಾತ್ರ" },
   "Measured by {provider}.": { hi: "{provider} द्वारा मापा गया।", kn: "{provider} ಅಳೆದದ್ದು." },
   "No recent reading from this station. Last reading: {time}": {

@@ -28,17 +28,18 @@ type ByLang = Record<Lang, string>;
 type Variants = Record<Lang, string[]>;
 
 export const PHRASES = {
-  // The AQI and how it was reached (aqi24.ts): CPCB's 24-hour averages, the same from PM alone
-  // (a sensor without three pollutants), or the latest hour only (too few hours, or the model).
+  // The AQI and how it was reached (aqi24.ts): CPCB's 24-hour averages, the same from fewer than
+  // three pollutants (partial: the PM-only sensors), or the latest hour only (too few hours, or
+  // the model).
   "air.value.24h": {
     en: "The air quality is {band}, AQI {aqi}, averaged over 24 hours.",
     hi: "वायु गुणवत्ता {band} है, AQI {aqi}, 24 घंटे का औसत।",
     kn: "ವಾಯು ಗುಣಮಟ್ಟ {band}, AQI {aqi}, 24 ಗಂಟೆಗಳ ಸರಾಸರಿ.",
   },
-  "air.value.24h-pm": {
-    en: "The air quality is {band}, AQI {aqi}, a 24-hour average from PM alone.",
-    hi: "वायु गुणवत्ता {band} है, AQI {aqi}, केवल PM से 24 घंटे का औसत।",
-    kn: "ವಾಯು ಗುಣಮಟ್ಟ {band}, AQI {aqi}, PM ಮಾತ್ರದಿಂದ 24 ಗಂಟೆಗಳ ಸರಾಸರಿ.",
+  "air.value.24h-partial": {
+    en: "The air quality is {band}, AQI {aqi}, a partial 24-hour average.",
+    hi: "वायु गुणवत्ता {band} है, AQI {aqi}, आंशिक 24 घंटे का औसत।",
+    kn: "ವಾಯು ಗುಣಮಟ್ಟ {band}, AQI {aqi}, ಭಾಗಶಃ 24 ಗಂಟೆಗಳ ಸರಾಸರಿ.",
   },
   "air.value.1h": {
     en: "The air quality is {band}, AQI {aqi}, from the last hour only.",
