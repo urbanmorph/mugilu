@@ -56,14 +56,16 @@ class MemR2 {
     );
     this.meta.set(key, { ...opts.customMetadata });
   }
-  async list(opts: { prefix?: string } = {}) {
+  // As R2 does: customMetadata only when the list asks for it.
+  async list(opts: { prefix?: string; include?: string[] } = {}) {
+    const withMeta = opts.include?.includes("customMetadata");
     const objects = [...this.store.keys()]
       .filter((k) => k.startsWith(opts.prefix ?? ""))
       .map((key) => ({
         key,
         size: this.store.get(key)!.length,
         uploaded: new Date(),
-        customMetadata: this.meta.get(key) ?? {},
+        ...(withMeta ? { customMetadata: this.meta.get(key) ?? {} } : {}),
       }));
     return { objects, truncated: false, delimitedPrefixes: [] };
   }
