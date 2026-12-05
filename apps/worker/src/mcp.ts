@@ -22,7 +22,7 @@ const SERVER_INFO = { name: "mugilu", version: SERVER_JSON.version, title: "mugi
 // reach the model before any tool is called (the "humans in the loop" commitment).
 export const INSTRUCTIONS = `mugilu: the open sky of India. Give any place in India and get what the sky is doing to you right now: air quality (CPCB AQI + the pollutant breakdown), heat (temperature, feels-like, wet-bulb, WBGT, and today's high against the 1991-2020 normal), cold, rain, wind, fog and visibility, dust, fire/crop-burn smoke (NASA FIRMS), UV, and any official NDMA/IMD warning over that spot, plus an "Ambient" read that names the single worst hazard for you in plain words. Readings come in order of risk (ambient.order); lead with the Ambient read, then follow that order.
 
-Scope and limits: India only. Readings are CURRENT, not a forecast; for the past, place_history gives a named place's last 7, 30 or 90 days, a day at a time (the record starts ${RECORD_STARTS}). Informational only, not for medical, emergency, or safety-critical decisions; for official hazard warnings, NDMA and IMD are the authoritative channels.
+Scope and limits: India only. Readings are CURRENT, not a forecast; for the past, place_history gives a named place's last 7, 30 or 90 days, a day at a time; the record starts ${RECORD_STARTS}. Informational only, not for medical, emergency, or safety-critical decisions; for official hazard warnings, NDMA and IMD are the authoritative channels.
 
 For a vulnerable person: pass persona (one of asthma, elderly, child, outdoor, heart) to weight the Ambient read for who is actually affected (e.g. an asthmatic sees poor air rank above heat).
 

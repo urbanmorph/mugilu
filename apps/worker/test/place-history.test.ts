@@ -21,6 +21,10 @@ const TREND: Omit<PlaceTrend, "days"> = {
   uv_max: [5, 5, 4],
   vis_min_m: [900, 400, 1500],
   dust_max: [40, 60, 30],
+  pm25: [70, 140, null],
+  pm25_stations: [30, 33, null],
+  pm25_km: [5, 5, null],
+  pm25_nearest_km: [0.8, 0.8, null],
   stations: 38,
 };
 
@@ -49,7 +53,24 @@ test("placeHistory: each day's figures, each hazard's days at each level, and wh
     uv_max: 5,
     vis_min_m: 400,
     dust_max: 60,
+    pm25: 140,
+    pm25_stations: 33,
+    pm25_km: 5,
+    pm25_nearest_km: 0.8,
   });
+  // W27: the days over the 24-hour PM2.5 limits, of the days with a figure.
+  assert.deepEqual(h.pm25_limits, {
+    who_ug_m3: 15,
+    india_ug_m3: 60,
+    days_with_data: 2,
+    days_over_who: 2,
+    days_over_india: 2,
+    max_stations: 33,
+    radius_km: 5,
+    nearest_km: 0.8,
+    agreement_india: 0.79,
+  });
+  assert.equal(h.air_record_starts, "2026-10-15");
   assert.equal(h.days[2].air, null, "no data is null, never 0");
   const air = h.hazards[0];
   assert.equal(air.hazard, "air", "the hazard that reached the highest level most often leads");

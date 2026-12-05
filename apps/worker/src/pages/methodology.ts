@@ -23,6 +23,9 @@ const NORMAL_KEY =
 const AQI_KEY =
   "CPCB's AQI averages each pollutant over 24 hours (8 for carbon monoxide and ozone). mugilu keeps every station's hourly readings and does the same once a station has 16 of the last 24 hours (6 of 8 for those two). The AQI is the worst pollutant's sub-index. CPCB asks for three pollutants, one of them PM2.5 or PM10; a sensor that measures only PM shows a partial AQI, marked so. Until a station has the hours, and for Open-Meteo's model, the AQI is from the latest hour only and says so. Beside a 24-hour AQI, the latest hour's PM2.5 is shown too.";
 
+const PM25_KEY =
+  "On a place's trends, mugilu counts the days its air was over the 24-hour PM2.5 limits: WHO's guideline of 15 µg/m³ (2021) and India's standard of 60 µg/m³ (CPCB, 2009). A station's day counts when it has 16 or more hours of readings, and a place's day is the middle of its stations: within 5 km where 20 or more stations lie within 25 km, otherwise within 25 km. Every network counts the same, CPCB's monitors and the low-cost sensors alike. A sensor that, on 3 of its last 7 days, read under 2 µg/m³, the same all day, or over three times or under a third of the stations within 10 km is left out until it reads true again. Over 51 days, two CPCB monitors within 2 km of each other fell on the same side of India's limit on 79% of days, a low-cost sensor and a CPCB monitor on 74 to 78%. So each count is approximate, and the air record behind it starts on 15 October 2026.";
+
 const MAP_KEY =
   "The map of India on the home page uses the same four levels. When official warnings are in force, it opens on them: each warned area takes its level from the severity IMD or NDMA gives in the alert. Where warnings overlap, the higher level is on top. Otherwise it opens on what is worst.";
 
@@ -94,6 +97,13 @@ export function renderMethodology(lang: Lang = "en"): string {
     6,
     (s) => P(`${s[0]} ${s[1]}`) + cards([P(`${s[2]} ${s[3]}`), P(`${s[4]} ${s[5]}`)], { cols: 2 }),
   );
+  const pm25Body = splitInto(
+    PM25_KEY,
+    PM25_KEY,
+    lang,
+    6,
+    (s) => P(`${s[0]} ${s[1]}`) + cards([P(`${s[2]} ${s[3]}`), P(`${s[4]} ${s[5]}`)], { cols: 2 }),
+  );
   const normalBody = splitInto(
     NORMAL_KEY,
     NORMAL_KEY,
@@ -131,6 +141,7 @@ export function renderMethodology(lang: Lang = "en"): string {
       { id: "who", title: t("For who you are", lang), icon: "person", body: whoBody },
       { id: "thresholds", title: t("The thresholds", lang), icon: "ruler", body: table + noteBody },
       { id: "aqi", title: t("How the AQI is worked out", lang), icon: "air", body: aqiBody },
+      { id: "pm25", title: t("Days over the PM2.5 limits", lang), icon: "air", body: pm25Body },
       { id: "normal", title: t("Today against normal", lang), icon: "heat", body: normalBody },
       { id: "map", title: t("The map", lang), icon: "warn", body: mapBody(lang) },
     ],

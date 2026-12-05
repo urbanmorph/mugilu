@@ -25,6 +25,10 @@ function trend(n = 30, o: Partial<PlaceTrend> = {}): PlaceTrend {
     uv_max: flat(5),
     vis_min_m: flat(5000),
     dust_max: flat(40),
+    pm25: flat(40),
+    pm25_stations: flat(4),
+    pm25_km: flat(25),
+    pm25_nearest_km: flat(6),
     ...o,
   };
 }
@@ -46,9 +50,46 @@ test("trends page: the period in one line, then days at each level, the raised h
   assert.match(s, /These stayed low on every one of the 30 days\./);
   assert.equal(
     (html.match(/<svg class="tchart"/g) ?? []).length,
-    7,
-    "a chart for every hazard (fires are context, not one)",
+    8,
+    "a chart for every hazard (fires are context, not one), and the PM2.5 days",
   );
+});
+
+// W27: the days over the 24-hour PM2.5 limits, WHO's first, of the days with a reading.
+test("trends page: the days over the PM2.5 limits, where they come from, and how far to trust them", () => {
+  const pm25 = Array<number | null>(30).fill(40);
+  pm25[3] = 75;
+  pm25[4] = 10;
+  pm25[5] = null;
+  const html = renderTrendsPage(DELHI, trend(30, { pm25 }), 30, "en");
+  const s = text(html);
+  assert.match(
+    s,
+    /PM2\.5 was over WHO(?:'|&#39;)s daily guideline \(15 µg\/m³\) on 28 of 29 days with a reading, and over India(?:'|&#39;)s daily limit \(60 µg\/m³\) on 1\./,
+  );
+  assert.match(
+    s,
+    /From up to 4 stations within 25 km\. Monitors 2 km apart disagree about India(?:'|&#39;)s limit on about 1 day in 5, so these counts are approximate\./,
+  );
+  assert.match(html, /href="\/methodology#pm25"/);
+  assert.ok(html.indexOf('id="t-pm25"') < html.indexOf('id="t-air"'), "after the days at each level");
+  const one = text(
+    renderTrendsPage(
+      DELHI,
+      trend(30, { pm25_stations: Array(30).fill(1), pm25_nearest_km: Array(30).fill(18.4) }),
+      30,
+      "en",
+    ),
+  );
+  assert.match(one, /From 1 station, 18 km away\./);
+  const none = renderTrendsPage(DELHI, trend(30, { pm25: Array(30).fill(null) }), 30, "en");
+  assert.doesNotMatch(none, /id="t-pm25"/, "no figure on any day: no panel");
+  for (const lang of ["hi", "kn"] as const)
+    assert.doesNotMatch(
+      text(renderTrendsPage(DELHI, trend(30, { pm25 }), 30, lang)),
+      /days with a reading|approximate/,
+      lang,
+    );
 });
 
 test("trends page: modelled dust is left out, from the charts, the table and the description", () => {

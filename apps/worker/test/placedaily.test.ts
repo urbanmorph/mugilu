@@ -36,6 +36,8 @@ const station = (lat: number, lon: number, aqi_max: number) => ({
   n: 20,
   aqi_max,
   aqi_mean: aqi_max - 50,
+  pm25_mean: aqi_max / 4,
+  pm25_max: aqi_max / 2,
 });
 const AIR: AirDay = {
   date: "2026-11-10",
@@ -83,13 +85,24 @@ test("summarizePlaces: the weather of the nearest grid point; fires within 100 k
     uv_max: 4.5,
     vis_min_m: 400,
     dust_max: 120,
+    pm25: 75,
+    pm25_stations: 3,
+    pm25_km: 25,
+    pm25_nearest_km: 1.5,
   });
   assert.deepEqual(d.places.pune, { fires: 0 }, "no weather for its point that day; no fires near");
 });
 
 test("summarizePlaces: no fire record that day is no data, not zero fires", () => {
   const d = summarizePlaces("2026-11-10", [DELHI], AIR, null, null, GRID);
-  assert.deepEqual(d.places.delhi, { air: 300, stations: 3 });
+  assert.deepEqual(d.places.delhi, {
+    air: 300,
+    stations: 3,
+    pm25: 75,
+    pm25_stations: 3,
+    pm25_km: 25,
+    pm25_nearest_km: 1.5,
+  });
 });
 
 test("trendKey: one file per state", () => {
@@ -210,6 +223,69 @@ test("collectPlaceDaily: out of time it stops between days, and the state files 
   assert.deepEqual(r.written, ["2026-11-12"]);
   assert.equal(r.pending, 1);
   assert.equal((await loadPlaceTrend(env, DELHI))?.air.at(-1), 300);
+});
+
+// W27: the day's PM2.5 against the 24-hour limits (pm25day.ts), and the days from 15 Oct (the first
+// with air) written before it done again, once.
+test("summarizePlaces: the day's PM2.5, the median of the stations that count", () => {
+  const d = summarizePlaces("2026-11-10", [DELHI, PUNE], AIR, WX, [], GRID);
+  assert.equal(d.places.delhi.pm25, 75, "a 75, b 100, c 50");
+  assert.equal(d.places.delhi.pm25_stations, 3);
+  assert.equal(d.places.delhi.pm25_km, 25);
+  assert.equal(d.places.pune.pm25, undefined);
+  const x = summarizePlaces("2026-11-10", [DELHI], AIR, WX, [], GRID, new Set(["b"]));
+  assert.equal(x.places.delhi.pm25, 62.5, "a left-out sensor does not count");
+});
+
+test("collectPlaceDaily: a day from 15 Oct written before the PM2.5 day is done again, once", async () => {
+  const { env } = testWorker();
+  await seed(env, "2026-11-12");
+  await seed(env, "2026-10-14");
+  // Both written by the old version (no `v`): the 12th lacks the PM2.5 day; the 14th of October is
+  // before the air record, so it stays as it is.
+  for (const d of ["2026-11-12", "2026-10-14"])
+    await putGz(env, `${PLACE_DAILY_PREFIX}${d}.json.gz`, { date: d, places: { delhi: { air: 1 } } });
+  const opts = { now: NOW, start: "2026-11-12", indiaStart: "2026-11-13", places: [DELHI], grid: GRID };
+  const r = await collectPlaceDaily(env, opts);
+  assert.deepEqual(r.written, ["2026-11-12"]);
+  const wide = await collectPlaceDaily(env, { ...opts, start: "2026-10-14", maxDays: 99 });
+  assert.ok(!wide.written.includes("2026-10-14"), "before the air record: not done again");
+  assert.ok(!wide.written.includes("2026-11-12"));
+  const t = await loadPlaceTrend(env, DELHI);
+  assert.equal(t?.pm25.at(-1), 75);
+  assert.equal(t?.air.at(-1), 300);
+  assert.deepEqual((await collectPlaceDaily(env, opts)).written, [], "done once");
+});
+
+test("collectPlaceDaily: a sensor faulty on 3 of the last 7 days is left out of the day", async () => {
+  const { env } = testWorker();
+  const stuck = (day: string) => ({
+    ...AIR,
+    date: day,
+    stations: { ...AIR.stations, b: { ...AIR.stations.b, pm25_max: AIR.stations.b.pm25_mean } },
+  });
+  for (const d of ["2026-11-08", "2026-11-10", "2026-11-12"])
+    await putGz(env, `${AIR_DAILY_PREFIX}${d}.json.gz`, stuck(d));
+  await putGz(env, `${WX_DAILY_PREFIX}2026-11-12.json.gz`, { ...WX, date: "2026-11-12" });
+  await collectPlaceDaily(env, {
+    now: NOW,
+    start: "2026-11-12",
+    indiaStart: "2026-11-13",
+    places: [DELHI],
+    grid: GRID,
+  });
+  assert.equal((await loadPlaceTrend(env, DELHI))?.pm25.at(-1), 62.5);
+});
+
+test("loadPlaceTrend: a trend file from before a series existed reads as no data for it", async () => {
+  const { env } = testWorker();
+  const days = Array.from({ length: 30 }, (_, i) => `2026-11-${String(i + 1).padStart(2, "0")}`);
+  const old = { air: days.map(() => 100), stations: 2 };
+  await env.OAQ_R2.put(trendKey(DELHI), JSON.stringify({ days, places: { delhi: old } }));
+  const t = await loadPlaceTrend(env, DELHI);
+  assert.equal(t?.pm25.length, 30);
+  assert.equal(t?.pm25[0], null);
+  assert.equal(t?.fires.length, 30);
 });
 
 test("loadPlaceTrend: no file yet is null", async () => {
