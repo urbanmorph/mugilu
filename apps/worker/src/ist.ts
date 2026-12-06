@@ -76,3 +76,10 @@ export const istDayAdd = (day: string, n: number): string => istIsoDay(istDaySta
 /** The oldest of some ISO times (absent ones ignored); ISO UTC strings sort by time. */
 export const earliestIso = (...xs: (string | undefined)[]): string | undefined =>
   xs.filter((x): x is string => !!x).sort()[0];
+
+/** The `n` India days ending at `end`, oldest first. */
+export const daysTo = (end: string, n: number): string[] => {
+  const days = [end];
+  while (days.length < n) days.unshift(istDayAdd(days[0], -1));
+  return days;
+};

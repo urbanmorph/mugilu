@@ -24,7 +24,8 @@ export const INDIA_PM25 = 60;
  *  4 Dec 2026). Said with the count, so it reads as approximate. */
 export const AGREE_INDIA = 0.79;
 
-const MIN_READINGS = 16;
+/** CPCB's 16 of 24 hours: a station's day counts with this many readings. */
+export const MIN_READINGS = 16;
 const WIDE_KM = 25;
 const METRO_KM = 5;
 const METRO_STATIONS = 20;
@@ -35,13 +36,13 @@ const NEAR_ZERO = 2;
 /** Faulty on this many of the last 7 days: left out. */
 const BAD_DAYS = 3;
 
-type Pos = { id: string; lat: number; lon: number; pm: number };
+export type Pos = { id: string; lat: number; lon: number; pm: number };
 
-/** The stations with a PM2.5 day and a position. */
-function positioned(air: AirDay): Pos[] {
+/** The stations with a PM2.5 day and a position (with `minReadings`, only those with that many). */
+export function positioned(air: AirDay, minReadings = 0): Pos[] {
   const out: Pos[] = [];
   for (const [id, s] of Object.entries(air.stations))
-    if (s.lat != null && s.lon != null && typeof s.pm25_mean === "number")
+    if (s.lat != null && s.lon != null && typeof s.pm25_mean === "number" && s.n >= minReadings)
       out.push({ id, lat: s.lat, lon: s.lon, pm: s.pm25_mean });
   return out;
 }
@@ -49,33 +50,42 @@ function positioned(air: AirDay): Pos[] {
 /** Cells of 0.15° (at least 13.5 km across over India), so a station's neighbours within 10 km are
  *  in its own cell or the 8 around it. */
 const CELL = 0.15;
-const cellOf = (lat: number, lon: number) => `${Math.floor(lat / CELL)},${Math.floor(lon / CELL)}`;
+const cellOf = (lat: number, lon: number): [number, number] => [Math.floor(lat / CELL), Math.floor(lon / CELL)];
+
+/** Each station's others within `km` (at most 13 km, the grid's reach). */
+export function neighbours(all: Pos[], km: number): Map<string, Pos[]> {
+  const grid = new Map<string, Pos[]>();
+  for (const p of all) {
+    const k = cellOf(p.lat, p.lon).join();
+    grid.set(k, [...(grid.get(k) ?? []), p]);
+  }
+  const out = new Map<string, Pos[]>();
+  for (const p of all) {
+    const [ci, cj] = cellOf(p.lat, p.lon);
+    const near: Pos[] = [];
+    for (let i = ci - 1; i <= ci + 1; i++)
+      for (let j = cj - 1; j <= cj + 1; j++)
+        for (const q of grid.get(`${i},${j}`) ?? [])
+          if (q.id !== p.id && haversineKm(p.lat, p.lon, q.lat, q.lon) <= km) near.push(q);
+    out.set(p.id, near);
+  }
+  return out;
+}
 
 /** The stations whose day was a fault: under 2 µg/m³, the same value all day, or more than 3 times
  *  or under a third of the median of the other stations within 10 km (when there are 2 or more). */
 export function faultyOn(air: AirDay): Set<string> {
   const all = positioned(air);
-  const grid = new Map<string, Pos[]>();
-  for (const p of all) {
-    const k = cellOf(p.lat, p.lon);
-    grid.set(k, [...(grid.get(k) ?? []), p]);
-  }
+  const near = neighbours(all, NEIGHBOUR_KM);
   const out = new Set<string>();
   for (const p of all) {
     const s: StationDay = air.stations[p.id];
-    if (p.pm < NEAR_ZERO || (s.n > 1 && s.pm25_max === s.pm25_mean)) {
-      out.add(p.id);
-      continue;
+    const others = near.get(p.id)!.map((q) => q.pm);
+    if (p.pm < NEAR_ZERO || (s.n > 1 && s.pm25_max === s.pm25_mean)) out.add(p.id);
+    else if (others.length >= 2) {
+      const m = median(others);
+      if (p.pm > m * FAR || p.pm < m / FAR) out.add(p.id);
     }
-    const [ci, cj] = cellOf(p.lat, p.lon).split(",").map(Number);
-    const others: number[] = [];
-    for (let i = ci - 1; i <= ci + 1; i++)
-      for (let j = cj - 1; j <= cj + 1; j++)
-        for (const q of grid.get(`${i},${j}`) ?? [])
-          if (q.id !== p.id && haversineKm(p.lat, p.lon, q.lat, q.lon) <= NEIGHBOUR_KM) others.push(q.pm);
-    if (others.length < 2) continue;
-    const m = median(others);
-    if (p.pm > m * FAR || p.pm < m / FAR) out.add(p.id);
   }
   return out;
 }

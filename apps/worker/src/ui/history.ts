@@ -284,7 +284,8 @@ export function pm25Lines(tr: PlaceTrend, lang: Lang): { lead: string; meta: str
   const trust = t(
     "Monitors 2 km apart disagree about India's limit on about 1 day in {n}, so these counts are approximate.",
     lang,
-    { n: Math.round(1 / (1 - AGREE_INDIA)) },
+    // At most 1 in 20: a month with no disagreement is still not exact.
+    { n: Math.min(20, Math.round(1 / (1 - (tr.pm25_agree ?? AGREE_INDIA)))) },
   );
   return { lead, meta: `${from} ${trust}` };
 }

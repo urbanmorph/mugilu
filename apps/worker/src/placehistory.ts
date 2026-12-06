@@ -80,7 +80,7 @@ export function placeHistory(place: SlugPlace, tr: PlaceTrend, span: HistorySpan
       max_stations: pm25.stations,
       radius_km: pm25.km,
       nearest_km: pm25.nearest_km,
-      agreement_india: AGREE_INDIA,
+      agreement_india: tr.pm25_agree ?? AGREE_INDIA,
     },
     days,
     attribution: buildAttribution([...Object.keys(AIR_PROVIDERS), "open-meteo", "firms"]),
