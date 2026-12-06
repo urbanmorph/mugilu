@@ -77,13 +77,29 @@ test("W10: on phones a heading that is not a place name is smaller; a place name
   );
 });
 
-test("F1: the plate's word shrinks to the plate, so no headline widens a 320 px phone", () => {
+// W13 recheck (6 Dec 2026): the trends page's plate is outside the place hero, and its Kannada
+// word ran 7 px off a 320 px phone, so the fit covers every stacked plate, not only the hero's.
+test("F1: every stacked plate's word (but the kiosk's, fitted by script) shrinks to the plate, so no headline widens a 320 px phone", () => {
   const css = STANDARD_CSS + TOKENS_CSS;
-  assert.match(css, /\.phero \.plate \.row\{container-type:inline-size\}/);
+  assert.match(css, /\.mg \.plate:not\(\.inline,\.kio \*\) \.row\{container-type:inline-size\}/);
   assert.match(
     css,
-    /\.phero \.plate \.row \.t-plate\{font-size:min\(var\(--t-4xl\),calc\(\(100cqi - 80px\) \/ 4\.3\)\)\}/,
+    /\.mg \.plate:not\(\.inline,\.kio \*\) \.row \.t-plate\{font-size:min\(var\(--t-4xl\),calc\(\(100cqi - 80px\) \/ 4\.3\)\)\}/,
   );
+  assert.doesNotMatch(css, /\.phero \.plate \.row/, "one rule, not a hero-only one");
+  // The kiosk sizes its word to the screen by script; a cap here shrank it on a 1024 px screen.
+});
+
+// W13 recheck: a switch that wraps (the trends period in Kannada at 320 px) left a stub of
+// divider on the new row's first option. Each option's left and top divider sits under the
+// frame (pulled out 2 px, clipped), so whichever options start a row or the frame, none shows.
+test("a wrapping switch shows no stray divider: the edge options' dividers sit under the frame", () => {
+  assert.match(
+    STANDARD_CSS,
+    /\.mg \.seg :is\(label,a\)\{[^}]*border:solid var\(--ink\);border-width:2px 0 0 2px;margin:-2px 0 0 -2px/,
+  );
+  assert.match(STANDARD_CSS, /\.mg \.seg\{[^}]*overflow:hidden/);
+  assert.doesNotMatch(STANDARD_CSS, /\.mg \.seg :is\(label,a\):first-child\{border-left:0\}/);
 });
 
 test("F2: the kiosk drifts a few pixels now and then, against burn-in", async () => {

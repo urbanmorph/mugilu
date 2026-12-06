@@ -130,7 +130,7 @@ test("the language names use the system face: two words must not fetch a whole I
 
 test("a fitted switch fills its row: options grow, wrap into whole rows, ruled by ink gaps not borders", () => {
   assert.match(STANDARD_CSS, /\.mg \.seg\.fit\{display:flex;flex-wrap:wrap;gap:2px;background:var\(--ink\)\}/);
-  assert.match(STANDARD_CSS, /\.mg \.seg\.fit>label\{flex:1 1 auto;border:0;padding:0 var\(--sp1\)\}/);
+  assert.match(STANDARD_CSS, /\.mg \.seg\.fit>label\{flex:1 1 auto;border:0;margin:0;padding:0 var\(--sp1\)\}/);
   assert.match(STANDARD_CSS, /\.mg \.segf>\.seg:not\(\.grid2,\.fit\)\{justify-self:start\}/);
 });
 
@@ -201,4 +201,10 @@ test("desktop header: Install app appears in the free space before the languages
 test("no footer style still aims at a heading: the group names are labels (.fhead)", () => {
   assert.doesNotMatch(STANDARD_CSS, /fgroup[^{]*\bh2\b/);
   assert.match(STANDARD_CSS, /\.mg \.fgrid>\.fgroup:nth-child\(3\) \.fhead\{grid-column:1\/-1\}/);
+});
+
+// W13 recheck (6 Dec 2026): "IMD THIRUVANANTHAPURAM" as a warnings group heading pushed its count
+// 7 px off a 320 px phone on the Kannada page. A name that cannot fit its line breaks there.
+test("a warnings group's name breaks rather than push its count off a narrow phone", () => {
+  assert.match(STANDARD_CSS, /\.mg \.wgrp\{[^}]*overflow-wrap:anywhere/);
 });

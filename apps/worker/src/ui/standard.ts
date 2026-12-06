@@ -94,16 +94,15 @@ html{scroll-padding-top:calc(var(--sh-h) + .5rem)}
 .mg .segf>legend{padding:0;margin-bottom:var(--sp2)}
 .mg .segf>.seg:not(.grid2,.fit){justify-self:start}
 .mg .seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden}
-.mg .seg :is(label,a){position:relative;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--hit);padding:0 var(--sp3);border-left:2px solid var(--ink);background:var(--bg);color:var(--ink);font-size:var(--t-sm);font-weight:600;text-align:center;line-height:1.2;cursor:pointer}
-.mg .seg :is(label,a):first-child{border-left:0}
+.mg .seg :is(label,a){position:relative;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--hit);padding:0 var(--sp3);border:solid var(--ink);border-width:2px 0 0 2px;margin:-2px 0 0 -2px;flex:1 1 auto;background:var(--bg);color:var(--ink);font-size:var(--t-sm);font-weight:600;text-align:center;line-height:1.2;cursor:pointer}
 .mg .seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .mg .seg :is(label:has(input:checked),a[aria-current]){background:var(--ink);color:var(--bg)}
 .mg .seg :is(label:has(input:checked),a[aria-current])::before{content:"";flex:none;width:.4em;height:.75em;margin-top:-.2em;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
 .mg .seg :is(label:has(input:focus-visible),a:focus-visible){outline:3px solid var(--focus);outline-offset:-6px}
 .mg .seg.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--ink);overflow:visible}
-.mg .seg.grid2 :is(label,a){border:0;padding:var(--sp1) var(--sp2)}
+.mg .seg.grid2 :is(label,a){border:0;margin:0;padding:var(--sp1) var(--sp2)}
 .mg .seg.fit{display:flex;flex-wrap:wrap;gap:2px;background:var(--ink)}
-.mg .seg.fit>label{flex:1 1 auto;border:0;padding:0 var(--sp1)}
+.mg .seg.fit>label{flex:1 1 auto;border:0;margin:0;padding:0 var(--sp1)}
 .mg .chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:var(--r);border:2px solid var(--lv,var(--ink));background:var(--lv,transparent);color:var(--on,var(--ink));font-size:var(--t-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .mg .chip svg{width:16px;height:16px}
 .mg .plate{background:var(--lv);color:var(--on);padding:var(--sp5) var(--gut)}
@@ -147,7 +146,7 @@ html{scroll-padding-top:calc(var(--sh-h) + .5rem)}
 .mg .wplate>.bar{display:flex;flex-wrap:wrap;gap:var(--sp1) var(--sp3);align-items:center;padding:var(--sp2) var(--sp4);background:var(--severe);color:var(--on-severe);font-size:var(--t-sm);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .mg .wplate>.bar a{color:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:var(--hit);min-width:var(--hit)}
 .mg .wplate>.in{padding:var(--sp4)}
-.mg .wgrp{display:flex;align-items:center;gap:var(--sp2);padding:var(--sp5) 0 var(--sp2);border-bottom:3px solid var(--ink);font-size:var(--t-xl);font-weight:600;font-stretch:80%;text-transform:uppercase}
+.mg .wgrp{display:flex;align-items:center;gap:var(--sp2);overflow-wrap:anywhere;padding:var(--sp5) 0 var(--sp2);border-bottom:3px solid var(--ink);font-size:var(--t-xl);font-weight:600;font-stretch:80%;text-transform:uppercase}
 .mg .wgrp .n{margin-left:auto;font-size:var(--t-sm);font-variant-numeric:tabular-nums}
 .mg .wrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--sp1) var(--sp3);padding:var(--sp3) 0;border-bottom:2px solid var(--ink)}
 .mg .wrow>.ico{grid-row:span 3;width:40px;height:40px;margin-top:2px}
@@ -623,8 +622,8 @@ const PHONE_CSS = `
 .mg .qa-list details.fold>summary{text-transform:none;letter-spacing:0;font-size:var(--t-base)}
 .mg .qa-list .fold p{margin:0}
 .mg .rrow .more>details.fold{margin-top:var(--sp2)}
-.mg .phero .plate .row{container-type:inline-size}
-.mg .phero .plate .row .t-plate{font-size:min(var(--t-4xl),calc((100cqi - 80px) / 4.3))}
+.mg .plate:not(.inline,.kio *) .row{container-type:inline-size}
+.mg .plate:not(.inline,.kio *) .row .t-plate{font-size:min(var(--t-4xl),calc((100cqi - 80px) / 4.3))}
 @media (max-width:600px){
 .mg h1.t-title:not(.loc){font-size:clamp(30px,8.2vw,40px);line-height:1}
 .mg .phero .ptitle.stack>*+*{margin-top:var(--sp2)}
