@@ -141,3 +141,8 @@ test("the MCP tells agents the history exists", async () => {
   assert.match(h.description, /22 Aug 2026/);
   assert.match(h.description, /90 days/);
 });
+
+test("placeHistory: agreement_india is the month's figure from the trend, 0.79 until there is one", async () => {
+  const { placeHistory } = await import("../src/placehistory");
+  assert.equal(placeHistory(delhi, { days: DAYS, ...TREND, pm25_agree: 0.72 }, 30).pm25_limits?.agreement_india, 0.72);
+});

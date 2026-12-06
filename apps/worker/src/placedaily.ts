@@ -9,7 +9,8 @@ import type { Centroid } from "./types";
 import centroids from "../data/centroids.json";
 import { gzip } from "./gzip";
 import { reason } from "./logs";
-import { istDayAdd, istDayStart, istIsoDay } from "./ist";
+import { loadAgreement } from "./agreement";
+import { daysTo, istDayAdd, istDayStart, istIsoDay } from "./ist";
 import { median } from "./num";
 import { excludedStations, placePm25, type PlacePm25 } from "./pm25day";
 
@@ -94,6 +95,9 @@ export type PlaceTrend = Record<Series, (number | null)[]> & {
   days: string[];
   /** The most stations within 25 km on any of the days. */
   stations: number;
+  /** How often two monitors within 2 km fall on the same side of India's PM2.5 limit, as last
+   *  measured (agreement.ts); absent before the first month's figure. */
+  pm25_agree?: number;
 };
 /** India's day: the cities with an air station by their worst hour, and the fires across India. */
 export interface IndiaDay {
@@ -116,17 +120,12 @@ export interface IndiaTrend {
 }
 interface StateTrend {
   days: string[];
-  places: Record<string, Omit<PlaceTrend, "days">>;
+  pm25_agree?: number;
+  places: Record<string, Omit<PlaceTrend, "days" | "pm25_agree">>;
 }
 
 const keyOf = (day: string) => `${PLACE_DAILY_PREFIX}${day}.json.gz`;
 const indiaKeyOf = (day: string) => `${INDIA_DAILY_PREFIX}${day}.json`;
-/** The `n` days ending at `end`, oldest first. */
-const daysTo = (end: string, n: number) => {
-  const days = [end];
-  while (days.length < n) days.unshift(istDayAdd(days[0], -1));
-  return days;
-};
 /** Within `km` of a point, with a cheap latitude cut before the great circle. */
 const near = (lat: number, lon: number, km: number) => (la: number, lo: number) =>
   Math.abs(la - lat) <= km / 111 && haversineKm(lat, lon, la, lo) <= km;
@@ -347,15 +346,17 @@ const newest = (days: Set<string>) => [...days].reduce((a, b) => (b > a ? b : a)
 /** The last 30 and 90 days (ending at the newest joined day) of every place, one file per state and span. */
 async function writeTrends(env: Env, places: SlugPlace[], joined: Set<string>): Promise<void> {
   const days = daysTo(newest(joined), LONGEST);
-  const files = await Promise.all(
-    days.map((d) => (joined.has(d) ? readJson<PlaceDailyFile>(env, keyOf(d)) : Promise.resolve(null))),
-  );
+  const [files, agreement] = await Promise.all([
+    Promise.all(days.map((d) => (joined.has(d) ? readJson<PlaceDailyFile>(env, keyOf(d)) : Promise.resolve(null)))),
+    loadAgreement(env).catch(() => null),
+  ]);
+  const pm25_agree = agreement?.india.agree;
   const out = new Map<string, StateTrend>();
   for (const span of SPANS) {
     const from = days.length - span;
     for (const p of places) {
       const key = trendKey(p, span);
-      const st = out.get(key) ?? { days: days.slice(from), places: {} };
+      const st = out.get(key) ?? { days: days.slice(from), pm25_agree, places: {} };
       out.set(key, st);
       const rows = files.slice(from).map((f) => f?.places[p.slug]);
       const t = { stations: Math.max(0, ...rows.map((r) => r?.stations ?? 0)) } as Omit<PlaceTrend, "days">;
@@ -398,7 +399,7 @@ export async function loadPlaceTrend(env: Env, p: SlugPlace, span: Span = 30): P
   const t = st?.places[p.slug];
   if (!st || !t) return null;
   // A file written before a series existed has no column for it: no data on each day.
-  const out = { days: st.days, ...t };
+  const out: PlaceTrend = { days: st.days, ...t, ...(st.pm25_agree != null && { pm25_agree: st.pm25_agree }) };
   for (const s of SERIES) out[s] ??= st.days.map(() => null);
   return out;
 }

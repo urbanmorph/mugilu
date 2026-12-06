@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { historyPanel } from "../src/ui/history";
+import { historyPanel, pm25Lines } from "../src/ui/history";
 import type { PlaceTrend } from "../src/placedaily";
 
 // The place page's "Last 30 days": the air a day at a time (a bar a day, filled by its level, the
@@ -274,4 +274,13 @@ test("historyPanel: the days over the PM2.5 limits under the air's lead", () => 
   assert.doesNotMatch(text(historyPanel(trend(), "en")), /PM2\.5 was over/, "no PM2.5 day: no line");
   for (const lang of ["hi", "kn"] as const)
     assert.doesNotMatch(text(historyPanel(tr, lang)), /days with a reading|approximate/, lang);
+});
+
+// W27 build 2: the uncertainty line follows the month's measured figure in the trend file.
+test("pm25Lines: the uncertainty line says the month's figure, 0.79 until there is one", () => {
+  const tr = { ...trend(), pm25: flat(70), pm25_stations: flat(3), pm25_km: flat(5), pm25_nearest_km: flat(1.2) };
+  assert.match(pm25Lines(tr, "en")!.meta, /about 1 day in 5,/);
+  assert.match(pm25Lines({ ...tr, pm25_agree: 0.75 }, "en")!.meta, /about 1 day in 4,/);
+  assert.match(pm25Lines({ ...tr, pm25_agree: 0.9 }, "en")!.meta, /about 1 day in 10,/);
+  assert.match(pm25Lines({ ...tr, pm25_agree: 1 }, "en")!.meta, /about 1 day in 20,/, "never 1 in Infinity");
 });

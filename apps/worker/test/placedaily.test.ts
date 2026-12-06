@@ -338,3 +338,25 @@ test("collectPlaceDaily: India's days go back further than the places', and its 
   assert.equal(ninety?.days.length, 90);
   assert.equal(ninety?.air.at(-1), 300);
 });
+
+// W27 build 2: the month's agreement (agreement.ts) rides in each trend file, so a place page says
+// it with no extra read; before the first month's figure, the trend has none and pages say 0.79.
+test("collectPlaceDaily: the trend files carry the month's agreement figure", async () => {
+  const { env } = testWorker();
+  await seed(env, "2026-11-12");
+  const run = (o = {}) =>
+    collectPlaceDaily(env, {
+      now: NOW,
+      start: "2026-11-12",
+      indiaStart: "2026-11-12",
+      places: [DELHI],
+      grid: GRID,
+      ...o,
+    });
+  await run();
+  assert.equal((await loadPlaceTrend(env, DELHI))?.pm25_agree, undefined, "no figure yet");
+  await env.OAQ_R2.put("stats/agreement.json", JSON.stringify({ india: { agree: 0.74 } }));
+  await env.OAQ_R2.delete("archive/place-daily/2026-11-12.json.gz");
+  await run();
+  assert.equal((await loadPlaceTrend(env, DELHI))?.pm25_agree, 0.74);
+});

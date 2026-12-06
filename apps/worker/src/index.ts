@@ -22,6 +22,7 @@ import { renderKioskPage } from "./pages/kiosk";
 import { renderDisplayBuilder } from "./pages/display";
 import { renderStationPage } from "./pages/station";
 import { renderHome } from "./pages/home";
+import { collectAgreement, loadAgreement, stationAgreement } from "./agreement";
 import { renderTrendsPage, sliceTrend, spanOf } from "./pages/trends";
 import { renderWarningHistoryPage } from "./pages/warnhistory";
 import { renderAbout } from "./pages/about";
@@ -806,7 +807,8 @@ const app = {
                 station,
               ).slice(0, 8)
             : [];
-        return cachedResponse(renderStationPage(station, nearby, live, lang), HTML);
+        const agreement = stationAgreement(await loadAgreement(env).catch(() => null), station.id);
+        return cachedResponse(renderStationPage(station, nearby, live, lang, agreement), HTML);
       });
     }
 
@@ -1007,6 +1009,8 @@ const app = {
         ),
       );
       ctx.waitUntil(pruneReferrers(env).catch((e) => console.error(`[referrers] prune failed: ${reason(e)}`)));
+      // How far to trust the PM2.5 days (W27): the month's agreement, and this week's left-out sensors.
+      ctx.waitUntil(collectAgreement(env));
     }
   },
 };

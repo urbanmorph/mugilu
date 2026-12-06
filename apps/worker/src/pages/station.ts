@@ -28,6 +28,8 @@ import {
   wrap,
 } from "../ui/components";
 import { readTint, stationPath } from "./read";
+import type { StationAgreement } from "../agreement";
+import { INDIA_PM25 } from "../pm25day";
 
 /** The CPCB sub-index of each pollutant (its place on the 0-500 AQI scale), where it has one. */
 function subIndices(s: NormalizedStation) {
@@ -72,6 +74,32 @@ function nearbyPanel(nearby: NearStation[], lang: Lang): string {
   );
 }
 
+/** How the sensor compares (W27, agreement.ts): its days on the same side of India's PM2.5 limit as
+ *  the stations within 2 km, and whether the fault guard leaves it out this week. */
+function agreementPanel(a: StationAgreement | null | undefined, lang: Lang): string {
+  if (!a) return "";
+  const lines = [
+    a.d != null &&
+      t(
+        "On {d} days with another station within 2 km, this one was on the same side of India's daily PM2.5 limit ({india} µg/m³) as they were on {same}.",
+        lang,
+        { d: a.d, same: a.same ?? 0, india: INDIA_PM25 },
+      ),
+    a.excluded &&
+      t(
+        "This week it is left out of the counts of days over the PM2.5 limits: on 3 or more of the last 7 days its reading was stuck, near zero, or far from the stations around it.",
+        lang,
+      ),
+  ].filter((x): x is string => !!x);
+  return panel(
+    stack(
+      lines.map((l) => `<p>${esc(l)}</p>`).join("") +
+        `<p class="t-meta"><a href="${esc(lp("/methodology#pm25", lang))}">${esc(t("How the days are counted", lang))}</a></p>`,
+    ),
+    { title: t("How this sensor compares", lang), id: "agree", icon: "station" },
+  );
+}
+
 /** /s/{provider}/{id}: one air station, titled the way people search ("Anand Vihar AQI
  *  today: 412 Severe"). `fresh` false: the station has not reported within the snapshot's
  *  window, so its last reading is shown as that, greyed, with no number in the title. */
@@ -80,6 +108,7 @@ export function renderStationPage(
   nearby: NearStation[],
   fresh: boolean,
   lang: Lang = "en",
+  agreement?: StationAgreement | null,
 ): string {
   const bandWord = t(AQI_BAND_LABEL[s.band] ?? "", lang);
   const live = fresh && s.aqi != null;
@@ -172,6 +201,7 @@ export function renderStationPage(
   const body = wrap(
     band(reading ? lane("l57", [head, reading]) : head) +
       band(autoLane([live ? pollutantPanel(s, lang) : "", nearbyPanel(nearby, lang)])) +
+      (agreement ? band(agreementPanel(agreement, lang)) : "") +
       // One column: a button beside a block of notes would leave a hole (balance rule).
       band(stack(full + refs)),
   );
