@@ -135,3 +135,12 @@ test("renderStationPage: how the sensor compares with its neighbours, and if it 
     assert.match(h, /20[\s\S]*17/, lang);
   }
 });
+
+test("renderStationPage: the comparison sits under the pollutants, beside the stations near here", () => {
+  const html = renderStationPage(st(), near, true, "en", { d: 20, same: 17, excluded: false });
+  const [pol, agree, nearby] = ['class="bars', 'id="agree"', 'id="near"'].map((m) => html.indexOf(m));
+  assert.ok(agree > 0 && nearby > agree, "before the nearby panel");
+  assert.ok(pol < 0 || pol < agree, "after the pollutants");
+  const lane = html.slice(html.lastIndexOf('<div class="lane', agree), agree);
+  assert.match(lane, /class="lane l2"/, "in the two-column row");
+});

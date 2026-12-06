@@ -198,10 +198,12 @@ export function renderStationPage(
       ]) +
       backLink(lp("/", lang), `← ${t("Look up another place", lang)}`),
   );
+  // How the sensor compares goes under its pollutants, beside the stations near here, so a long
+  // pollutant panel leaves no hole and the comparison reads at half width.
+  const left = [live ? pollutantPanel(s, lang) : "", agreementPanel(agreement, lang)].filter(Boolean);
   const body = wrap(
     band(reading ? lane("l57", [head, reading]) : head) +
-      band(autoLane([live ? pollutantPanel(s, lang) : "", nearbyPanel(nearby, lang)])) +
-      (agreement ? band(agreementPanel(agreement, lang)) : "") +
+      band(autoLane([left.length > 1 ? stack(left.join("")) : (left[0] ?? ""), nearbyPanel(nearby, lang)])) +
       // One column: a button beside a block of notes would leave a hole (balance rule).
       band(stack(full + refs)),
   );
