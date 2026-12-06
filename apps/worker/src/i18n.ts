@@ -2152,10 +2152,10 @@ export const TR: Record<string, Partial<Record<Exclude<Lang, "en">, string>>> = 
     hi: "यह सेंसर दूसरों से कैसे मेल खाता है",
     kn: "ಈ ಸೆನ್ಸರ್ ಇತರವುಗಳಿಗೆ ಹೇಗೆ ಹೋಲುತ್ತದೆ",
   },
-  "On {d} days with another station within 2 km, this one was on the same side of India's daily PM2.5 limit ({india} µg/m³) as they were on {same}.":
+  "In the last 90 days, on {d} days with another station within 2 km, this one was on the same side of India's daily PM2.5 limit ({india} µg/m³) as they were on {same}.":
     {
-      hi: "जिन {d} दिनों में 2 km के भीतर कोई और स्टेशन था, उनमें से {same} दिन यह स्टेशन भारत की दैनिक PM2.5 सीमा ({india} µg/m³) के उसी तरफ़ था जिस तरफ़ वे थे।",
-      kn: "2 km ಒಳಗೆ ಇನ್ನೊಂದು ಕೇಂದ್ರ ಇದ್ದ {d} ದಿನಗಳಲ್ಲಿ, {same} ದಿನ ಈ ಕೇಂದ್ರವು ಭಾರತದ ದೈನಿಕ PM2.5 ಮಿತಿಯ ({india} µg/m³) ಅವುಗಳು ಇದ್ದ ಕಡೆಯೇ ಇತ್ತು.",
+      hi: "पिछले 90 दिनों में, जिन {d} दिनों में 2 km के भीतर कोई और स्टेशन था, उनमें से {same} दिन यह स्टेशन भारत की दैनिक PM2.5 सीमा ({india} µg/m³) के उसी तरफ़ था जिस तरफ़ वे थे।",
+      kn: "ಕಳೆದ 90 ದಿನಗಳಲ್ಲಿ, 2 km ಒಳಗೆ ಇನ್ನೊಂದು ಕೇಂದ್ರ ಇದ್ದ {d} ದಿನಗಳಲ್ಲಿ, {same} ದಿನ ಈ ಕೇಂದ್ರವು ಭಾರತದ ದೈನಿಕ PM2.5 ಮಿತಿಯ ({india} µg/m³) ಅವುಗಳು ಇದ್ದ ಕಡೆಯೇ ಇತ್ತು.",
     },
   "This week it is left out of the counts of days over the PM2.5 limits: on 3 or more of the last 7 days its reading was stuck, near zero, or far from the stations around it.":
     {

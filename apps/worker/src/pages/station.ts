@@ -81,7 +81,7 @@ function agreementPanel(a: StationAgreement | null | undefined, lang: Lang): str
   const lines = [
     a.d != null &&
       t(
-        "On {d} days with another station within 2 km, this one was on the same side of India's daily PM2.5 limit ({india} µg/m³) as they were on {same}.",
+        "In the last 90 days, on {d} days with another station within 2 km, this one was on the same side of India's daily PM2.5 limit ({india} µg/m³) as they were on {same}.",
         lang,
         { d: a.d, same: a.same ?? 0, india: INDIA_PM25 },
       ),

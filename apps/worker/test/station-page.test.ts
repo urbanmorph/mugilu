@@ -119,7 +119,7 @@ test("station: on phones the nearby-stations table stacks the distance under the
 // leaves it out this week, so a sensor's owner can see how it compares and why it is not counted.
 test("renderStationPage: how the sensor compares with its neighbours, and if it is left out", () => {
   const line =
-    /On 20 days with another station within 2 km, this one was on the same side of India(?:'|&#39;)s daily PM2\.5 limit \(60 µg\/m³\) as they were on 17\./;
+    /In the last 90 days, on 20 days with another station within 2 km, this one was on the same side of India(?:'|&#39;)s daily PM2\.5 limit \(60 µg\/m³\) as they were on 17\./;
   const out = /This week it is left out of the counts of days over the PM2\.5 limits/;
   const html = renderStationPage(st(), near, true, "en", { d: 20, same: 17, excluded: false });
   assert.match(html, line);
@@ -132,7 +132,7 @@ test("renderStationPage: how the sensor compares with its neighbours, and if it 
   for (const lang of ["hi", "kn"] as const) {
     const h = renderStationPage(st(), near, true, lang, { d: 20, same: 17, excluded: true });
     assert.doesNotMatch(h, /another station within 2 km|left out of the counts/, lang);
-    assert.match(h, /20[\s\S]*17/, lang);
+    assert.match(h, /90[\s\S]*20[\s\S]*17/, lang);
   }
 });
 
