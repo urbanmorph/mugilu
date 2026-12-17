@@ -11,7 +11,7 @@ import { readFileSync } from "node:fs";
 // report-only with no reports from real visitors.
 
 const SCRIPTS =
-  "script-src 'self' 'sha256-e8/v7VpLQdgl0ohpSdOSio+EzyxfRmLGOlHGadYrAJ8=' https://static.cloudflareinsights.com; report-uri /csp-report";
+  "script-src 'self' 'sha256-25fgC1wYmdvCndn02Z6TaxquRHFcdSedFJSjsiP1ah0=' https://static.cloudflareinsights.com; report-uri /csp-report";
 const SAME = `frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; ${SCRIPTS}`;
 const OPEN = `frame-ancestors *; base-uri 'self'; object-src 'none'; form-action 'self'; ${SCRIPTS}`;
 const at = (path: string) =>

@@ -434,22 +434,30 @@ test("dataTable and sheet: plain strings are escaped, trusted markup (the Html b
 });
 
 test("siteHeader on phones: a Menu button (script-shown) opens the nav and the languages; without script the nav row stays", async () => {
-  const { MENU_JS } = await import("../src/ui/components");
+  const { MENU_JS, THEME_HEAD_JS } = await import("../src/ui/components");
   const { STANDARD_CSS } = await import("../src/ui/standard");
   const h = siteHeader("/warnings", "en");
   assert.match(
     h,
-    /<button type="button" class="btn mtog" aria-expanded="false" aria-controls="mnav" hidden><svg class="ico"[^>]*>[\s\S]*?<\/svg>Menu<\/button>/,
+    /<button type="button" class="btn mtog" aria-expanded="false" aria-controls="mnav"><svg class="ico"[^>]*>[\s\S]*?<\/svg>Menu<\/button>/,
   );
   assert.match(h, /<nav class="nav" id="mnav" aria-label="Main">/);
   assert.match(siteHeader("/", "hi"), />मेनू<\/button>/);
   assert.match(siteHeader("/", "kn"), />ಮೆನು<\/button>/);
-  // The script marks the header, shows the button, toggles aria-expanded, closes on Escape.
-  for (const s of ["classList.add('mjs')", "aria-expanded", "Escape", ".focus()"]) assert.ok(MENU_JS.includes(s), s);
+  // The head's inline script marks the page before its first paint, so the nav folds behind the
+  // button from the start: marked later, by the script at the end, the header shrank under a
+  // reader on a slow phone and the whole page jumped up (layout shift 0.32, Dec 2026).
+  assert.ok(THEME_HEAD_JS.startsWith("document.documentElement.classList.add('js');"));
+  // The end script toggles aria-expanded and closes on Escape; it no longer marks or shows anything.
+  for (const s of ["aria-expanded", "Escape", ".focus()"]) assert.ok(MENU_JS.includes(s), s);
+  assert.ok(!MENU_JS.includes("mjs") && !MENU_JS.includes("hidden"));
+  assert.doesNotMatch(STANDARD_CSS, /mjs/);
   const mobile = STANDARD_CSS.slice(STANDARD_CSS.indexOf("@media (max-width:999.98px){"));
-  assert.match(mobile, /\.mg \.sh\.mjs \.nav\{display:none\}/);
-  assert.match(mobile, /\.mg \.sh\.mjs\.open :is\(\.nav,\.langs\)\{display:flex/);
-  assert.match(STANDARD_CSS, /\.mg \.sh \.mtog\{/);
+  assert.match(mobile, /\.js \.mg \.sh \.nav\{display:none\}/);
+  assert.match(mobile, /\.js \.mg \.sh \.mtog\{display:inline-flex;margin-left:auto\}/);
+  assert.match(mobile, /\.js \.mg \.sh\.open :is\(\.nav,\.langs\)\{display:flex/);
+  // Without script the button stays out of sight (and out of the tab order) on every width.
+  assert.match(STANDARD_CSS, /\.mg \.sh \.mtog\{display:none;/);
 });
 
 test("siteFooter: every header page is reachable from the footer too", () => {
@@ -475,5 +483,5 @@ test("the header stays at the top as the page scrolls; anchors and side rails cl
   assert.match(STANDARD_CSS, /\.mg \.aside\{position:sticky;top:calc\(var\(--sh-h\) \+ var\(--sp4\)\)/);
   assert.match(STANDARD_CSS, /\.mg \.rail\{display:block;position:sticky;top:calc\(var\(--sh-h\) \+ var\(--sp4\)\)/);
   // The open menu on a phone scrolls inside the screen.
-  assert.match(STANDARD_CSS, /\.mg \.sh\.mjs\.open\{max-height:100dvh;overflow-y:auto\}/);
+  assert.match(STANDARD_CSS, /\.js \.mg \.sh\.open\{max-height:100dvh;overflow-y:auto\}/);
 });

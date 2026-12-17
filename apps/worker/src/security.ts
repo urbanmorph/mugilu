@@ -11,7 +11,7 @@
 const BASE_CSP = "base-uri 'self'; object-src 'none'; form-action 'self'";
 
 /** The hash of THEME_HEAD_JS (ui/components.ts); test/scripts.test.ts fails if they part. */
-export const THEME_HEAD_SHA = "'sha256-e8/v7VpLQdgl0ohpSdOSio+EzyxfRmLGOlHGadYrAJ8='";
+export const THEME_HEAD_SHA = "'sha256-25fgC1wYmdvCndn02Z6TaxquRHFcdSedFJSjsiP1ah0='";
 const SCRIPT_CSP = `script-src 'self' ${THEME_HEAD_SHA} https://static.cloudflareinsights.com; report-uri /csp-report`;
 
 const FIXED: Record<string, string> = {
